@@ -7,7 +7,7 @@ home:
     title: Atacames, Ecuador
     tagline: Badeort an der Pazifikküste von Esmeraldas, Ecuador
     welcome: Willkommen %name%!
-    update_profile: Bitte <a href="%url%">vervollständige dein Profil</a>!
+    update_profile: Bitte <profile_link>vervollständige dein Profil</profile_link>!
 
 webcam:
     title: Live-Webcam

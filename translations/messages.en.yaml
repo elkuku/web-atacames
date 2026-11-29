@@ -7,7 +7,7 @@ home:
     title: Atacames, Ecuador
     tagline: Beach town on the Pacific coast of Esmeraldas, Ecuador
     welcome: Welcome %name%!
-    update_profile: Please <a href="%url%">update your profile</a>!
+    update_profile: Please <profile_link>update your profile</profile_link>!
 
 webcam:
     title: Live webcam

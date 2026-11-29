@@ -27,7 +27,7 @@
         <div class="alert alert-success mt-4">
             <h4 class="mb-0">{{ 'home.welcome'|trans({'%name%': app.user.param('user_name') ?: app.user.userIdentifier}) }}</h4>
             {% if not app.user.param('user_name') %}
-                {{ 'home.update_profile'|trans({'%url%': path('app_profile')})|raw }}
+                {{ 'home.update_profile'|trans_html(tags: {profile_link: {tag: 'a', attr: {href: path('app_profile')}}}) }}
             {% endif %}
         </div>
     {% endif %}

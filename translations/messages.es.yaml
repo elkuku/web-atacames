@@ -7,7 +7,7 @@ home:
     title: Atacames, Ecuador
     tagline: Balneario en la costa del Pacífico de Esmeraldas, Ecuador
     welcome: ¡Bienvenido/a %name%!
-    update_profile: ¡Por favor <a href="%url%">completa tu perfil</a>!
+    update_profile: ¡Por favor <profile_link>completa tu perfil</profile_link>!
 
 webcam:
     title: Cámara web en vivo

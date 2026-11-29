@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller;
 
+use App\Repository\UserRepository;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -85,5 +86,35 @@ class DefaultControllerTest extends WebTestCase
 
         $src = (string) $crawler->filter('#webcam [data-testid="webcam-image"]')->attr('src');
         self::assertMatchesRegularExpression('#^/assets/images/webcam-[\w-]+\.jpg$#', $src);
+    }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function profileLinkProvider(): iterable
+    {
+        yield 'English' => ['en', 'update your profile'];
+        yield 'German' => ['de', 'vervollständige dein Profil'];
+        yield 'Spanish' => ['es', 'completa tu perfil'];
+    }
+
+    #[DataProvider('profileLinkProvider')]
+    public function testUserWithoutNameIsAskedToCompleteTheProfile(string $locale, string $linkText): void
+    {
+        $client = static::createClient();
+        /** @var UserRepository $repository */
+        $repository = static::getContainer()->get(UserRepository::class);
+        $user = $repository->findOneBy(['identifier' => 'user']);
+        self::assertNotNull($user);
+        $client->loginUser($user);
+
+        $crawler = $client->request(Request::METHOD_GET, '/'.$locale);
+
+        self::assertResponseIsSuccessful();
+        // trans_html turns the <profile_link> pseudo-tag into a link and escapes everything else.
+        $link = $crawler->filter('.alert-success a[href="/profile"]');
+        self::assertCount(1, $link);
+        self::assertSame($linkText, $link->text());
+        self::assertStringNotContainsString('profile_link', $crawler->filter('.alert-success')->html());
     }
 }
