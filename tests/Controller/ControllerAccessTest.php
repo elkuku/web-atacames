@@ -41,9 +41,9 @@ class ControllerAccessTest extends ControllerBaseTest
             'app_login' => [
                 'statusCodes' => ['GET' => 200],
             ],
-            // Logout requires a CSRF token, see LogoutTest.
+            // Logout only accepts POST with a CSRF token, see LogoutTest.
             'app_logout' => [
-                'statusCodes' => ['GET' => 403],
+                'statusCodes' => ['POST' => 403],
             ],
         ];
 
