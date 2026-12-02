@@ -12,7 +12,8 @@ use Symfony\Component\Routing\Attribute\Route;
 class HomeController extends BaseController
 {
     public function __invoke(
-        #[Autowire('%env(WEBCAM_IMAGE_URL)%')] string $webcamImageUrl,
+        #[Autowire('%env(WEBCAM_IMAGE_URL)%')]
+        string $webcamImageUrl,
     ): Response {
         return $this->render('default/index.html.twig', [
             'webcam_image_url' => $webcamImageUrl,

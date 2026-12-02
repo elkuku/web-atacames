@@ -16,7 +16,8 @@ class LoginFormController extends AbstractController
 {
     public function __invoke(
         AuthenticationUtils $authenticationUtils,
-        #[Autowire('%env(OAUTH_GOOGLE_ID)%')] string $oauthGoogleId,
+        #[Autowire('%env(OAUTH_GOOGLE_ID)%')]
+        string $oauthGoogleId,
     ): Response {
         if ($this->getUser() instanceof UserInterface) {
             return $this->redirectToRoute('app_default');

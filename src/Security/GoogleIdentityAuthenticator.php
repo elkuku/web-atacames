@@ -24,7 +24,8 @@ class GoogleIdentityAuthenticator extends AbstractAuthenticator
     use LoginRedirectTrait;
 
     public function __construct(
-        #[Autowire(env: 'OAUTH_GOOGLE_ID')] private readonly string $oauthGoogleId,
+        #[Autowire(env: 'OAUTH_GOOGLE_ID')]
+        private readonly string $oauthGoogleId,
         private readonly SocialUserResolver $userResolver,
         private readonly UrlGeneratorInterface $urlGenerator,
     ) {

@@ -20,8 +20,10 @@ class DefaultController extends BaseController
      */
     public function __invoke(
         Request $request,
-        #[Autowire('%kernel.enabled_locales%')] array $enabledLocales,
-        #[Autowire('%kernel.default_locale%')] string $defaultLocale,
+        #[Autowire('%kernel.enabled_locales%')]
+        array $enabledLocales,
+        #[Autowire('%kernel.default_locale%')]
+        string $defaultLocale,
     ): RedirectResponse {
         return $this->redirectToRoute('app_home', [
             '_locale' => $request->getPreferredLanguage($enabledLocales) ?? $defaultLocale,
