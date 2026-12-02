@@ -19,7 +19,7 @@ class UserType extends AbstractType
             ->add('identifier')
             ->add('role', EnumType::class, [
                 'class' => UserRole::class,
-                'choice_label' => fn (UserRole $role) => $role->label(),
+                'choice_label' => static fn (UserRole $role) => $role->label(),
                 // Disabled fields ignore submitted data, so the role cannot be changed at all.
                 'disabled' => $options['lock_role'],
                 'help' => $options['lock_role'] ? 'You cannot change your own role.' : null,
