@@ -2507,6 +2507,71 @@
                 },
                 "additionalProperties": false
             },
+            "elkuku_symfony_utils": {
+                "$ref": "#/$defs/types/object_null",
+                "properties": {
+                    "expose_sf_version": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": false
+                    },
+                    "expose_php_version": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": false
+                    },
+                    "expose_db_version": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": false,
+                        "description": "Adds db_platform and db_version to /system/info/. Needs Doctrine DBAL."
+                    },
+                    "expose_last_deploy": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": false,
+                        "description": "Adds last_deploy (time and status of the newest run in admin.deploy_log) to /system/info/."
+                    },
+                    "admin": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    },
+                                    "role": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": "ROLE_ADMIN",
+                                        "description": "The role a user needs to see the pages."
+                                    },
+                                    "base_template": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": "base.html.twig",
+                                        "description": "The template the pages extend. It needs a \"title\" and a \"body\" block."
+                                    },
+                                    "deploy_log": {
+                                        "$ref": "#/$defs/types/scalar",
+                                        "default": "%kernel.project_dir%/var/log/deploy.log",
+                                        "description": "The log file bin/deploy writes to."
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false,
+                            "role": "ROLE_ADMIN",
+                            "base_template": "base.html.twig",
+                            "deploy_log": "%kernel.project_dir%/var/log/deploy.log"
+                        },
+                        "description": "The About and deploy log pages. They need symfony/twig-bundle and symfony/security-bundle."
+                    }
+                },
+                "additionalProperties": false
+            },
             "framework": {
                 "$ref": "#/$defs/types/object_null",
                 "properties": {
@@ -4410,71 +4475,6 @@
                                 "$ref": "#/$defs/types/variable"
                             }
                         }
-                    }
-                },
-                "additionalProperties": false
-            },
-            "kuku_sf_system_tools": {
-                "$ref": "#/$defs/types/object_null",
-                "properties": {
-                    "expose_sf_version": {
-                        "$ref": "#/$defs/types/boolean",
-                        "default": false
-                    },
-                    "expose_php_version": {
-                        "$ref": "#/$defs/types/boolean",
-                        "default": false
-                    },
-                    "expose_db_version": {
-                        "$ref": "#/$defs/types/boolean",
-                        "default": false,
-                        "description": "Adds db_platform and db_version to /system/info/. Needs Doctrine DBAL."
-                    },
-                    "expose_last_deploy": {
-                        "$ref": "#/$defs/types/boolean",
-                        "default": false,
-                        "description": "Adds last_deploy (time and status of the newest run in admin.deploy_log) to /system/info/."
-                    },
-                    "admin": {
-                        "anyOf": [
-                            {
-                                "$ref": "#/$defs/types/object_null",
-                                "properties": {
-                                    "enabled": {
-                                        "$ref": "#/$defs/types/boolean",
-                                        "default": false
-                                    },
-                                    "role": {
-                                        "$ref": "#/$defs/types/scalar",
-                                        "default": "ROLE_ADMIN",
-                                        "description": "The role a user needs to see the pages."
-                                    },
-                                    "base_template": {
-                                        "$ref": "#/$defs/types/scalar",
-                                        "default": "base.html.twig",
-                                        "description": "The template the pages extend. It needs a \"title\" and a \"body\" block."
-                                    },
-                                    "deploy_log": {
-                                        "$ref": "#/$defs/types/scalar",
-                                        "default": "%kernel.project_dir%/var/log/deploy.log",
-                                        "description": "The log file bin/deploy writes to."
-                                    }
-                                },
-                                "additionalProperties": false
-                            },
-                            {
-                                "type": [
-                                    "boolean"
-                                ]
-                            }
-                        ],
-                        "default": {
-                            "enabled": false,
-                            "role": "ROLE_ADMIN",
-                            "base_template": "base.html.twig",
-                            "deploy_log": "%kernel.project_dir%/var/log/deploy.log"
-                        },
-                        "description": "The About and deploy log pages. They need symfony/twig-bundle and symfony/security-bundle."
                     }
                 },
                 "additionalProperties": false
@@ -11552,6 +11552,9 @@
         "doctrine_migrations": {
             "$ref": "#/$defs/nodes/doctrine_migrations"
         },
+        "elkuku_symfony_utils": {
+            "$ref": "#/$defs/nodes/elkuku_symfony_utils"
+        },
         "framework": {
             "$ref": "#/$defs/nodes/framework"
         },
@@ -11560,9 +11563,6 @@
         },
         "knpu_oauth2_client": {
             "$ref": "#/$defs/nodes/knpu_oauth2_client"
-        },
-        "kuku_sf_system_tools": {
-            "$ref": "#/$defs/nodes/kuku_sf_system_tools"
         },
         "mailer": {
             "$ref": "#/$defs/nodes/mailer"
@@ -11642,6 +11642,9 @@
                 "doctrine_migrations": {
                     "$ref": "#/$defs/nodes/doctrine_migrations"
                 },
+                "elkuku_symfony_utils": {
+                    "$ref": "#/$defs/nodes/elkuku_symfony_utils"
+                },
                 "framework": {
                     "$ref": "#/$defs/nodes/framework"
                 },
@@ -11651,9 +11654,6 @@
                 "imports": true,
                 "knpu_oauth2_client": {
                     "$ref": "#/$defs/nodes/knpu_oauth2_client"
-                },
-                "kuku_sf_system_tools": {
-                    "$ref": "#/$defs/nodes/kuku_sf_system_tools"
                 },
                 "mailer": {
                     "$ref": "#/$defs/nodes/mailer"
@@ -11741,6 +11741,9 @@
                 "doctrine_migrations": {
                     "$ref": "#/$defs/nodes/doctrine_migrations"
                 },
+                "elkuku_symfony_utils": {
+                    "$ref": "#/$defs/nodes/elkuku_symfony_utils"
+                },
                 "framework": {
                     "$ref": "#/$defs/nodes/framework"
                 },
@@ -11750,9 +11753,6 @@
                 "imports": true,
                 "knpu_oauth2_client": {
                     "$ref": "#/$defs/nodes/knpu_oauth2_client"
-                },
-                "kuku_sf_system_tools": {
-                    "$ref": "#/$defs/nodes/kuku_sf_system_tools"
                 },
                 "mailer": {
                     "$ref": "#/$defs/nodes/mailer"
@@ -11836,6 +11836,9 @@
                 "doctrine_migrations": {
                     "$ref": "#/$defs/nodes/doctrine_migrations"
                 },
+                "elkuku_symfony_utils": {
+                    "$ref": "#/$defs/nodes/elkuku_symfony_utils"
+                },
                 "framework": {
                     "$ref": "#/$defs/nodes/framework"
                 },
@@ -11844,9 +11847,6 @@
                 },
                 "knpu_oauth2_client": {
                     "$ref": "#/$defs/nodes/knpu_oauth2_client"
-                },
-                "kuku_sf_system_tools": {
-                    "$ref": "#/$defs/nodes/kuku_sf_system_tools"
                 },
                 "mailer": {
                     "$ref": "#/$defs/nodes/mailer"
