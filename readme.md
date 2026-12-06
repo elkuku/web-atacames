@@ -49,6 +49,24 @@ PHP_BIN=/opt/plesk/php/8.5/bin/php
 COMPOSER_BIN=/usr/lib/plesk-9.0/composer.phar
 ```
 
+`bin/deploy` turns maintenance mode on before `composer install` and off after the migrations, but only if
+`bin/console about` succeeds. If a step fails, the site stays in maintenance mode; fix the problem and deploy again.
+
+While maintenance mode is on, `public/index.php` answers every request with the static page
+`templates/maintenance.html` (Spanish, English and German at once) and status 503, except requests from the
+IP addresses or CIDR ranges given to `on`, e.g. your own, to check the site. Turn it on or off by hand, or show its status:
+
+```shell
+bin/maintenance on [IP|CIDR ...]
+bin/maintenance off
+bin/maintenance status
+```
+
+If maintenance mode was turned on with `bin/maintenance`, `bin/deploy` leaves it on.
+`bin/deploy`, `bin/maintenance` and `bin/maintenance.php` come from [elkuku/symfony-utils](https://github.com/elkuku/symfony-utils);
+don't edit them here. After updating that package, get its new scripts with
+`composer recipes:install elkuku/symfony-utils --force --reset`.
+
 ## Testing
 
 ```shell
