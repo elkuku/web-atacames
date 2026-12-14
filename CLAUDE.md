@@ -38,6 +38,11 @@ composer db-diagram  # Regenerate assets/docs/database.svg
 symfony console user-admin  # Interactive user management CLI
 ```
 
+## Known Pitfalls
+
+- PHPStan: fix the reported error. Never add entries to the baseline or `@phpstan-ignore` comments to make it pass.
+- Migrations: after `doctrine:migrations:diff`, remove the "Auto-generated Migration" docblock, fill in `getDescription()`, and check that the migration contains only the schema changes of the current task.
+
 ## Architecture
 
 ### Entities & Enums
