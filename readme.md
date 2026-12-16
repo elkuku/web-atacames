@@ -43,19 +43,27 @@ WEBCAM_IMAGE_URL=https://example.com/webcam/current.jpg
 "Editor" (or "Administrator") maintain them at `/{locale}/editor/businesses`. An administrator gives a user this role at
 `/user`, or with `symfony console user-admin`.
 
-The photos are stored in `public/uploads/businesses`, which is not in Git: include it in the backups of
-the server.
+The photos are stored in `public/uploads/businesses`, which is not in Git. Include the folder in the backups
+of the server, and keep it between deploys (see [Deployment](#deployment)).
 
 ## Deployment
 
-The site runs on Plesk at `atacames.elkuku.dev` (document root `public`), deployed by pushing to the
-Plesk git remote; `bin/deploy` runs on the server after each pull. Create `.env.local` on the server
-before the first deploy (`APP_ENV=prod`, `APP_SECRET`, `DATABASE_URL`, `DEFAULT_URI`, `OAUTH_GOOGLE_ID`,
-`WEBCAM_IMAGE_URL`), and `bin/deploy.env` if Plesk's PHP and Composer are not on the `PATH`:
+The document root is `public`. Before the first deploy, create `.env.local` on the server with `APP_ENV=prod`,
+`APP_SECRET`, `DATABASE_URL`, `DEFAULT_URI`, `OAUTH_GOOGLE_ID` and `WEBCAM_IMAGE_URL`.
+
+If the server creates a new folder for each release, these must be shared between the releases:
+
+- `.env.local`
+- `var/log`
+- `public/uploads`: otherwise the business photos are lost with the next deploy
+
+A server with its own deploy script must install the Composer packages, compile the assets and run the migrations.
+Otherwise, run `bin/deploy` on the server after updating the code. Set the paths in `bin/deploy.env` if the right
+PHP and Composer are not on the `PATH`:
 
 ```shell
-PHP_BIN=/opt/plesk/php/8.5/bin/php
-COMPOSER_BIN=/usr/lib/plesk-9.0/composer.phar
+PHP_BIN=/path/to/php
+COMPOSER_BIN=/path/to/composer
 ```
 
 `bin/deploy` turns maintenance mode on before `composer install` and off after the migrations, but only if
