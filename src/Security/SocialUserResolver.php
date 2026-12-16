@@ -7,17 +7,13 @@ namespace App\Security;
 use App\Entity\User;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
-use League\OAuth2\Client\Provider\GithubResourceOwner;
 use League\OAuth2\Client\Provider\GoogleUser;
-use Omines\OAuth2\Client\Provider\GitlabResourceOwner;
 use Symfony\Component\Security\Core\Exception\CustomUserMessageAuthenticationException;
 
 /**
- * Finds or creates the local user for a social login.
+ * Finds or creates the local user for a Google login.
  *
- * Existing users are matched by the provider's account ID. Never match on a
- * name the user can choose freely (GitHub/GitLab usernames): anyone could
- * register an account with an existing user's name and take that user over.
+ * Existing users are matched by the Google account ID, or by an email address that Google vouches for.
  */
 class SocialUserResolver
 {
@@ -25,22 +21,6 @@ class SocialUserResolver
         private readonly UserRepository $userRepository,
         private readonly EntityManagerInterface $entityManager,
     ) {
-    }
-
-    public function fromGitHub(GithubResourceOwner $owner): User
-    {
-        $id = (int) $owner->getId();
-
-        return $this->userRepository->findOneBy(['gitHubId' => $id])
-            ?? $this->save($this->createUser((string) $owner->getNickname(), 'github-'.$id)->setGitHubId($id));
-    }
-
-    public function fromGitLab(GitlabResourceOwner $owner): User
-    {
-        $id = $owner->getId();
-
-        return $this->userRepository->findOneBy(['gitLabId' => $id])
-            ?? $this->save($this->createUser($owner->getUsername(), 'gitlab-'.$id)->setGitLabId($id));
     }
 
     public function fromGoogle(GoogleUser $googleUser): User
@@ -65,16 +45,9 @@ class SocialUserResolver
             ? $this->userRepository->findOneBy(['identifier' => $email])
             : null;
 
-        $user ??= $this->createUser($email, $email);
+        $user ??= new User()->setIdentifier($this->userRepository->getAvailableIdentifier($email));
 
         return $this->save($user->setGoogleId($googleId));
-    }
-
-    private function createUser(string $preferredIdentifier, string $fallback): User
-    {
-        $base = '' === $preferredIdentifier ? $fallback : $preferredIdentifier;
-
-        return new User()->setIdentifier($this->userRepository->getAvailableIdentifier($base));
     }
 
     private function save(User $user): User

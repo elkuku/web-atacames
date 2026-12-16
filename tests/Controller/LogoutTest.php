@@ -18,7 +18,7 @@ class LogoutTest extends WebTestCase
         self::assertResponseStatusCodeSame(405);
 
         // A link or a prefetch must not end the session.
-        $client->request('GET', '/profile');
+        $client->request('GET', '/en/profile');
         self::assertResponseIsSuccessful();
     }
 
@@ -30,7 +30,7 @@ class LogoutTest extends WebTestCase
         $client->request('POST', '/logout');
 
         // A CSRF-less logout request must not end the session.
-        $client->request('GET', '/profile');
+        $client->request('GET', '/en/profile');
         self::assertResponseIsSuccessful();
     }
 
@@ -40,7 +40,7 @@ class LogoutTest extends WebTestCase
         $client->loginUser($this->getUser());
 
         $crawler = $client->request('GET', '/en');
-        $form = $crawler->filter('button[title="Logout"]')->form();
+        $form = $crawler->filter('button[title="Sign out"]')->form();
 
         self::assertSame('POST', $form->getMethod());
         self::assertArrayHasKey('_csrf_token', $form->getValues());
@@ -50,8 +50,8 @@ class LogoutTest extends WebTestCase
         self::assertResponseRedirects('/');
 
         // Anonymous users are sent to the login page.
-        $client->request('GET', '/profile');
-        self::assertResponseRedirects('/login');
+        $client->request('GET', '/en/profile');
+        self::assertResponseRedirects('/en/login');
     }
 
     private function getUser(): \App\Entity\User

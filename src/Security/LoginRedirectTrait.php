@@ -11,11 +11,13 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Exception\AuthenticationException;
 use Symfony\Component\Security\Http\Util\TargetPathTrait;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * Shared success/failure handling for the social login authenticators.
+ * Shared success/failure handling for the social login.
  *
  * @property UrlGeneratorInterface $urlGenerator
+ * @property TranslatorInterface   $translator
  */
 trait LoginRedirectTrait
 {
@@ -33,7 +35,10 @@ trait LoginRedirectTrait
         $session = $request->getSession();
 
         if ($session instanceof FlashBagAwareSessionInterface) {
-            $session->getFlashBag()->add('danger', \strtr($exception->getMessageKey(), $exception->getMessageData()));
+            $session->getFlashBag()->add(
+                'danger',
+                $this->translator->trans($exception->getMessageKey(), $exception->getMessageData(), 'security'),
+            );
         }
 
         return new RedirectResponse($this->urlGenerator->generate('app_login'));

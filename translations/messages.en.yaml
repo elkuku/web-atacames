@@ -1,6 +1,11 @@
 nav:
     webcam: Webcam
     discover: Discover
+    businesses: Businesses
+    manage_businesses: Manage businesses
+    profile: Profile
+    logout: Sign out
+    login: Sign in
     language: Language
 
 home:
@@ -37,6 +42,85 @@ cards:
     nearby:
         title: Nearby
         text: The quieter beaches of Súa, Same and Tonsupa are a short ride away. Esmeraldas has the closest airport, and buses from Quito take about six to seven hours.
+
+business:
+    title: Businesses
+    intro: Restaurants, hotels, tours, shops and services in Atacames.
+    browse: Show the businesses
+    all: All
+    filter: Filter by category
+    empty: No businesses found.
+    details: Details
+    back: All businesses
+    address: Address
+    map: Show on the map
+    phone: Phone
+    whatsapp: Chat on WhatsApp
+    website: Website
+    hours: Opening hours
+    unpublished: This business is not published. Only editors can see this page.
+    category:
+        restaurant: Restaurants
+        bar: Bars
+        hotel: Hotels
+        tour: Tours
+        shop: Shops
+        service: Services
+    editor:
+        index: Manage businesses
+        new: New business
+        edit_title: Edit business
+        back: Back to the list
+        name: Name
+        category: Category
+        status: Status
+        actions: Actions
+        published: Published
+        draft: Draft
+        show: Show
+        edit: Edit
+        save: Save
+        delete: Delete
+        confirm_delete: Do you want to delete this business?
+        created: The business has been created.
+        updated: The business has been saved.
+        deleted: The business has been deleted.
+    form:
+        name: Name
+        category: Category
+        choose_category: Choose a category
+        descriptionEs: Description (Spanish)
+        descriptionEn: Description (English)
+        descriptionDe: Description (German)
+        address: Address
+        latitude: Latitude
+        longitude: Longitude
+        phone: Phone
+        whatsapp: WhatsApp
+        website: Website
+        openingHours: Opening hours
+        photoFile: Photo
+        removePhoto: Remove the photo
+        published: Published
+        help:
+            translation: The Spanish text is shown if this is empty.
+            latitude: For the map link, for example 0.8689.
+            longitude: For the map link, for example -79.8464.
+            whatsapp: With the country code, for example +593 99 123 4567.
+            photo: JPEG, PNG or WebP, at most 2 MB.
+            published: Only published businesses are visible to visitors.
+
+login:
+    title: Sign in
+    intro: Use your Google account.
+
+profile:
+    title: User profile
+    identifier: Identifier
+    save: Save
+    saved: Your data has been saved.
+    form:
+        user_name: Name
 
 footer:
     text: Sun, sea and marimba on the coast of Esmeraldas.

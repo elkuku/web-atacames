@@ -24,37 +24,6 @@ main > .container {
     height: 48px;
 }
 
-.btn-login {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: .75rem;
-    padding: .625rem 1rem;
-    font-weight: 500;
-    color: var(--bs-body-color);
-    background-color: var(--bs-body-bg);
-    border: 1px solid var(--bs-border-color);
-}
-
-.btn-login:hover,
-.btn-login:focus-visible {
-    color: var(--bs-body-color);
-    background-color: var(--bs-tertiary-bg);
-    border-color: var(--bs-secondary-color);
-}
-
-.login-icon {
-    width: 1.25rem;
-    height: 1.25rem;
-    font-size: 1.25rem;
-    line-height: 1;
-    flex-shrink: 0;
-}
-
-.login-icon-gitlab {
-    color: #fc6d26;
-}
-
 .login-divider {
     display: flex;
     align-items: center;
@@ -439,4 +408,30 @@ body::after {
 
 .footer-body a {
     color: var(--tr-sunset);
+}
+
+/* Business directory */
+.business-filter {
+    --bs-nav-pills-link-active-bg: #0b6e79;
+}
+
+.business-card {
+    overflow: hidden;
+}
+
+.business-card-photo {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.business-text {
+    white-space: pre-line;
+}
+
+.business-card-text {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
 }

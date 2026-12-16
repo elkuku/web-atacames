@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-An opinionated Symfony 8.x project template for user management with social OAuth login (Google, GitHub, GitLab). In `dev` it uses a form-based login; in `prod` it uses social login only.
+An opinionated Symfony 8.x project template for user management with Google login. In `dev` it uses a form-based login; in `prod` it uses social login only.
 
 ## Commands
 
@@ -47,33 +47,33 @@ symfony console user-admin  # Interactive user management CLI
 
 ### Entities & Enums
 - **`User`** (`user` table, always quoted in raw SQL because `USER` is reserved in PostgreSQL) — single entity, implements `UserInterface`. Uses `identifier` (unique string) as the username. OAuth IDs (`googleId`, `gitHubId`, `gitLabId`) are nullable. Role is stored via `UserRole` enum.
-- **`UserRole`** enum — `ROLE_USER` (default) and `ROLE_ADMIN`.
+- **`UserRole`** enum — `ROLE_USER` (default), `ROLE_EDITOR` (maintains the business directory) and `ROLE_ADMIN` (includes `ROLE_EDITOR`, see `role_hierarchy`).
+- **`Business`** — entry of the public directory, with a `BusinessCategory` enum. The slug is set once on creation.
 
 ### Controllers
 Single-action controller pattern under `src/Controller/`:
 - `User/` — CRUD (Index, Create, Read, Update, Delete), each in its own class
-- `Security/` — OAuth authenticators (Google, GitHub, GitLab) plus `LoginFormController` and `Logout`
+- `Business/` — CRUD for editors below `/{_locale}/editor/businesses`, plus the public pages `Directory` and `Read`; all translated
+- `Security/` — `GoogleIdentityController` (return address of the Google login), `LoginFormController` and `Logout`
 - `System/` — `AboutController`, `LogviewController`
 - `ProfileController`, `DefaultController`
 
 Access control uses `#[IsGranted()]` attributes.
 
 ### Security
-Multi-authenticator: form login (dev only) + OAuth2 via `knpuniversity/oauth2-client-bundle`. Remember-me is enabled.
+Multi-authenticator: form login (dev only) + `GoogleIdentityAuthenticator` (Sign in with Google, verified with `google/apiclient`). Remember-me is enabled.
 
-There are intentionally two Google logins (`GoogleAuthenticator` = OAuth redirect, `GoogleIdentityAuthenticator` = Sign in with Google). Projects built from the template remove one; see `doc/google-login.md`. Don't remove either in the template itself.
+`league/oauth2-google` is only needed for its `GoogleUser` class.
 
 ### Frontend
 Asset Mapper (no Webpack), Bootstrap, Stimulus, Twig Components, UX Icons.
 
 ### Database
-PostgreSQL via Docker Compose. Doctrine ORM with migrations. Fixtures in `src/DataFixtures/` create one regular user and one admin.
+PostgreSQL via Docker Compose. Doctrine ORM with migrations. Fixtures in `src/DataFixtures/` create one regular user, one editor, one admin and three example businesses.
 
 ### Custom Bundle
 `ElkukuSymfonyUtilsBundle` (elkuku/symfony-utils) — provides `/system/info/`, the About and deploy log pages, `git_commit()` for templates and a Git panel in the profiler; configured in `config/packages/elkuku_symfony_utils.yaml`.
 
 ## Environment Variables
 OAuth credentials go in `.env.local` (gitignored):
-- `OAUTH_GOOGLE_ID`, `OAUTH_GOOGLE_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_API_KEY`, `GOOGLE_AUTH_CONFIG`
-- `OAUTH_GITHUB_CLIENT_ID`, `OAUTH_GITHUB_CLIENT_SECRET`
-- `OAUTH_GITLAB_CLIENT_ID`, `OAUTH_GITLAB_CLIENT_SECRET`
+- `OAUTH_GOOGLE_ID`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_API_KEY`, `GOOGLE_AUTH_CONFIG`

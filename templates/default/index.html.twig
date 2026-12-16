@@ -71,4 +71,12 @@
             {% endfor %}
         </div>
     </section>
+
+    <section id="businesses" class="mb-5" aria-labelledby="businesses-title">
+        <h2 id="businesses-title" class="section-title">
+            <i class="bi-shop" aria-hidden="true"></i> {{ 'business.title'|trans }}
+        </h2>
+        <p>{{ 'business.intro'|trans }}</p>
+        <a class="btn btn-outline-primary" href="{{ path('app_business_directory', {_locale: app.request.locale}) }}">{{ 'business.browse'|trans }}</a>
+    </section>
 {% endblock %}

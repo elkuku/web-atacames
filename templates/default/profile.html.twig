@@ -1,17 +1,17 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ parent() }} - User Profile{% endblock %}
+{% block title %}{{ parent() }} - {{ 'profile.title'|trans }}{% endblock %}
 
 {% block body %}
-    <h1>User Profile</h1>
+    <h1>{{ 'profile.title'|trans }}</h1>
 
-    <p>Identifier: <code>{{ app.user.userIdentifier }}</code></p>
+    <p>{{ 'profile.identifier'|trans }}: <code>{{ app.user.userIdentifier }}</code></p>
 
     {{ form_start(form) }}
 
     {{ form_widget(form) }}
 
-    <button type="submit" class="btn btn-lg btn-outline-success" title="Save">
+    <button type="submit" class="btn btn-lg btn-outline-success" title="{{ 'profile.save'|trans }}">
         <span class="bi-check"></span>
     </button>
 

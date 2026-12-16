@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'business.title'|trans }} - {{ parent() }}{% endblock %}
+
+{% block body %}
+    {% set locale = app.request.locale %}
+    <h1 class="section-title mt-4"><i class="bi-shop" aria-hidden="true"></i> {{ 'business.title'|trans }}</h1>
+    <p>{{ 'business.intro'|trans }}</p>
+
+    <nav class="nav nav-pills business-filter mb-4" aria-label="{{ 'business.filter'|trans }}">
+        <a class="nav-link{{ current_category ? '' : ' active' }}" {{ current_category ? '' : 'aria-current="page"' }}
+           href="{{ path('app_business_directory', {_locale: locale}) }}">{{ 'business.all'|trans }}</a>
+        {% for category in categories %}
+            <a class="nav-link{{ category == current_category ? ' active' }}" {{ category == current_category ? 'aria-current="page"' }}
+               href="{{ path('app_business_directory', {_locale: locale, category: category.value}) }}">
+                <i class="{{ category.icon }}" aria-hidden="true"></i> {{ category|trans }}
+            </a>
+        {% endfor %}
+    </nav>
+
+    <div class="row g-4 mb-5">
+        {% for business in businesses %}
+            <div class="col-md-6 col-lg-4">
+                <article class="card tropical-card business-card h-100">
+                    {% if business.photo %}
+                        <img src="{{ asset('uploads/businesses/' ~ business.photo) }}" alt="" loading="lazy"
+                             class="card-img-top business-card-photo">
+                    {% endif %}
+                    <div class="card-body">
+                        <p class="small text-body-secondary mb-1">
+                            <i class="{{ business.category.icon }}" aria-hidden="true"></i> {{ business.category|trans }}
+                        </p>
+                        <h2 class="h5 card-title">
+                            <a class="stretched-link text-reset text-decoration-none"
+                               href="{{ path('app_business_show', {_locale: locale, slug: business.slug}) }}">{{ business.name }}</a>
+                        </h2>
+                        <p class="card-text business-card-text">{{ business.description(locale) }}</p>
+                    </div>
+                </article>
+            </div>
+        {% else %}
+            <p>{{ 'business.empty'|trans }}</p>
+        {% endfor %}
+    </div>
+{% endblock %}

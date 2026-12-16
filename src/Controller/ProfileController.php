@@ -11,13 +11,22 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
-#[Route('/profile', name: 'app_profile', methods: ['GET', 'POST'])]
+#[Route(
+    '/{_locale}/profile',
+    name: 'app_profile',
+    requirements: ['_locale' => '%app.locales%'],
+    methods: ['GET', 'POST'],
+)]
 #[IsGranted(UserRole::USER->value)]
 class ProfileController extends BaseController
 {
-    public function __invoke(Request $request, EntityManagerInterface $entityManager): Response
-    {
+    public function __invoke(
+        Request $request,
+        EntityManagerInterface $entityManager,
+        TranslatorInterface $translator,
+    ): Response {
         $user = $this->getUser();
         $form = $this->createForm(UserParamsType::class, $user->getParams());
         $form->handleRequest($request);
@@ -27,9 +36,9 @@ class ProfileController extends BaseController
 
             $entityManager->flush();
 
-            $this->addFlash('success', 'User data have been saved.');
+            $this->addFlash('success', $translator->trans('profile.saved'));
 
-            return $this->redirectToRoute('app_default');
+            return $this->redirectToRoute('app_home');
         }
 
         return $this->render('default/profile.html.twig', [

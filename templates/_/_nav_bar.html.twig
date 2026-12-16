@@ -19,15 +19,21 @@
                 <li class="nav-item">
                     <a class="nav-link" href="{{ path('app_home', {_locale: locale}) }}#discover">{{ 'nav.discover'|trans }}</a>
                 </li>
-                {% if app.user and is_granted('ROLE_ADMIN') %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ path('app_business_directory', {_locale: locale}) }}">{{ 'nav.businesses'|trans }}</a>
+                </li>
+                {% if app.user and is_granted('ROLE_EDITOR') %}
                     <li class="nav-item dropdown">
                         <button class="btn nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
                             Admin
                         </button>
                         <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{{ path('app_business_index') }}">{{ 'nav.manage_businesses'|trans }}</a></li>
+                            {% if is_granted('ROLE_ADMIN') %}
                             <li><a class="dropdown-item" href="{{ path('app_user_index') }}">Users</a></li>
                             <li><a class="dropdown-item" href="{{ path('kuku_sf_system_about') }}">About</a></li>
                             <li><a class="dropdown-item" href="{{ path('kuku_sf_system_logview') }}">Logview</a></li>
+                            {% endif %}
                         </ul>
                     </li>
                 {% endif %}
@@ -52,7 +58,7 @@
                         <i class="bi-person"></i>
                     </button>
                     <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-                        <li><a class="dropdown-item" href="{{ path('app_profile') }}"><i class="bi-person"></i> Profile</a></li>
+                        <li><a class="dropdown-item" href="{{ path('app_profile') }}"><i class="bi-person"></i> {{ 'nav.profile'|trans }}</a></li>
                         <li>
                             <hr class="dropdown-divider">
                         </li>
@@ -62,8 +68,8 @@
                                 {% for name, value in logout.fields %}
                                     <input type="hidden" name="{{ name }}" value="{{ value }}">
                                 {% endfor %}
-                                <button type="submit" class="dropdown-item" title="Logout">
-                                    <i class="bi-box-arrow-up-right"></i> Logout
+                                <button type="submit" class="dropdown-item" title="{{ 'nav.logout'|trans }}">
+                                    <i class="bi-box-arrow-up-right"></i> {{ 'nav.logout'|trans }}
                                 </button>
                             </form>
                         </li>
@@ -72,7 +78,7 @@
             {% else %}
                 <ul class="navbar-nav mb-2 mb-md-0 d-flex">
                     <li class="nav-item">
-                        <a class="nav-link" accesskey="l" href="{{ path('app_login') }}" title="Login">
+                        <a class="nav-link" accesskey="l" href="{{ path('app_login') }}" title="{{ 'nav.login'|trans }}">
                             <twig:ux:icon name="bi:box-arrow-in-down-right" />
                         </a>
                     </li>

@@ -6,7 +6,7 @@ webcam image on the home page.
 Live: https://atacames.elkuku.dev
 
 Built from the [Symfony Playground "two"](https://github.com/elkuku/symfony-playground-two) template:
-Symfony 8, PostgreSQL in Docker, Bootstrap, social login in `prod`, a form login in `dev`.
+Symfony 8, PostgreSQL in Docker, Bootstrap, Google login in `prod`, a form login in `dev`.
 
 ## Installation
 
@@ -37,11 +37,20 @@ The home page shows the image at `WEBCAM_IMAGE_URL`, full width in 16:9. Set it 
 WEBCAM_IMAGE_URL=https://example.com/webcam/current.jpg
 ```
 
+## Business directory
+
+`/{locale}/businesses` lists the published businesses, with a filter by category. Users with the role
+"Editor" (or "Administrator") maintain them at `/{locale}/editor/businesses`. An administrator gives a user this role at
+`/user`, or with `symfony console user-admin`.
+
+The photos are stored in `public/uploads/businesses`, which is not in Git: include it in the backups of
+the server.
+
 ## Deployment
 
 The site runs on Plesk at `atacames.elkuku.dev` (document root `public`), deployed by pushing to the
 Plesk git remote; `bin/deploy` runs on the server after each pull. Create `.env.local` on the server
-before the first deploy (`APP_ENV=prod`, `APP_SECRET`, `DATABASE_URL`, `DEFAULT_URI`, the OAuth keys,
+before the first deploy (`APP_ENV=prod`, `APP_SECRET`, `DATABASE_URL`, `DEFAULT_URI`, `OAUTH_GOOGLE_ID`,
 `WEBCAM_IMAGE_URL`), and `bin/deploy.env` if Plesk's PHP and Composer are not on the `PATH`:
 
 ```shell

@@ -15,6 +15,7 @@ use Symfony\Component\Security\Http\Authenticator\Passport\Badge\RememberMeBadge
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
 use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
 use Symfony\Component\Security\Http\Authenticator\Passport\SelfValidatingPassport;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * "Sign in with Google" (Google Identity Services): verifies the ID token posted by Google's button.
@@ -28,6 +29,7 @@ class GoogleIdentityAuthenticator extends AbstractAuthenticator
         private readonly string $oauthGoogleId,
         private readonly SocialUserResolver $userResolver,
         private readonly UrlGeneratorInterface $urlGenerator,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 

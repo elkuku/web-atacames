@@ -112,7 +112,7 @@ class DefaultControllerTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         // trans_html turns the <profile_link> pseudo-tag into a link and escapes everything else.
-        $link = $crawler->filter('.alert-success a[href="/profile"]');
+        $link = $crawler->filter(\sprintf('.alert-success a[href="/%s/profile"]', $locale));
         self::assertCount(1, $link);
         self::assertSame($linkText, $link->text());
         self::assertStringNotContainsString('profile_link', $crawler->filter('.alert-success')->html());

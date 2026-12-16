@@ -35,5 +35,8 @@ phpstan.neon
 
 /docs/
 
+# Photos uploaded by the editors
+/public/uploads/
+
 # The deployed commit, written by bin/deploy
 /sha.txt

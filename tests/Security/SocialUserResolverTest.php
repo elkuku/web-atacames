@@ -8,10 +8,7 @@ use App\Entity\User;
 use App\Repository\UserRepository;
 use App\Security\SocialUserResolver;
 use Doctrine\ORM\EntityManagerInterface;
-use League\OAuth2\Client\Provider\GithubResourceOwner;
 use League\OAuth2\Client\Provider\GoogleUser;
-use League\OAuth2\Client\Token\AccessToken;
-use Omines\OAuth2\Client\Provider\GitlabResourceOwner;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
@@ -31,70 +28,6 @@ class SocialUserResolverTest extends TestCase
         $this->userRepository = $this->createMock(UserRepository::class);
         $this->entityManager = $this->createMock(EntityManagerInterface::class);
         $this->resolver = new SocialUserResolver($this->userRepository, $this->entityManager);
-    }
-
-    public function testGitHubReturnsExistingUserById(): void
-    {
-        $existingUser = new User()->setIdentifier('someone')->setGitHubId(42);
-
-        $this->userRepository->expects(self::once())->method('findOneBy')
-            ->with(['gitHubId' => 42])
-            ->willReturn($existingUser);
-        $this->entityManager->expects(self::never())->method('flush');
-
-        self::assertSame($existingUser, $this->resolver->fromGitHub($this->gitHubOwner(42, 'someone')));
-    }
-
-    public function testGitHubNeverLinksExistingAccountByUsername(): void
-    {
-        // A user "admin" exists, and someone logs in with a GitHub account named "admin".
-        $this->userRepository->method('findOneBy')->willReturn(null);
-        $this->userRepository->expects(self::once())->method('getAvailableIdentifier')
-            ->with('admin')
-            ->willReturn('admin-2');
-        $this->entityManager->expects(self::once())->method('persist');
-        $this->entityManager->expects(self::once())->method('flush');
-
-        $user = $this->resolver->fromGitHub($this->gitHubOwner(77, 'admin'));
-
-        self::assertSame('admin-2', $user->getIdentifier());
-        self::assertSame(77, $user->getGitHubId());
-    }
-
-    public function testGitHubFallsBackToIdWithoutUsername(): void
-    {
-        $this->userRepository->method('findOneBy')->willReturn(null);
-        $this->userRepository->expects(self::once())->method('getAvailableIdentifier')
-            ->with('github-77')
-            ->willReturnArgument(0);
-
-        self::assertSame('github-77', $this->resolver->fromGitHub($this->gitHubOwner(77, ''))->getIdentifier());
-    }
-
-    public function testGitLabReturnsExistingUserById(): void
-    {
-        $existingUser = new User()->setIdentifier('someone')->setGitLabId(42);
-
-        $this->userRepository->expects(self::once())->method('findOneBy')
-            ->with(['gitLabId' => 42])
-            ->willReturn($existingUser);
-        $this->entityManager->expects(self::never())->method('flush');
-
-        self::assertSame($existingUser, $this->resolver->fromGitLab($this->gitLabOwner(42, 'someone')));
-    }
-
-    public function testGitLabNeverLinksExistingAccountByUsername(): void
-    {
-        $this->userRepository->method('findOneBy')->willReturn(null);
-        $this->userRepository->expects(self::once())->method('getAvailableIdentifier')
-            ->with('admin')
-            ->willReturn('admin-2');
-        $this->entityManager->expects(self::once())->method('flush');
-
-        $user = $this->resolver->fromGitLab($this->gitLabOwner(77, 'admin'));
-
-        self::assertSame('admin-2', $user->getIdentifier());
-        self::assertSame(77, $user->getGitLabId());
     }
 
     public function testGoogleReturnsExistingUserById(): void
@@ -166,16 +99,6 @@ class SocialUserResolverTest extends TestCase
 
         $this->expectException(AuthenticationException::class);
         $this->resolver->fromGoogle($this->googleUser('g-5', null));
-    }
-
-    private function gitHubOwner(int $id, string $login): GithubResourceOwner
-    {
-        return new GithubResourceOwner(['id' => $id, 'login' => $login]);
-    }
-
-    private function gitLabOwner(int $id, string $username): GitlabResourceOwner
-    {
-        return new GitlabResourceOwner(['id' => $id, 'is_admin' => false, 'name' => $username, 'username' => $username, 'email' => '', 'avatar_url' => '', 'web_url' => '', 'state' => 'active', 'external' => false], new AccessToken(['access_token' => 'token']));
     }
 
     private function googleUser(string $id, ?string $email): GoogleUser

@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'business.editor.new'|trans }}{% endblock %}
+
+{% block body %}
+    <h1>{{ 'business.editor.new'|trans }}</h1>
+
+    <div class="float-end">
+        <a class="btn btn-outline-secondary" href="{{ path('app_business_index') }}">{{ 'business.editor.back'|trans }}</a>
+    </div>
+
+    {{ include('business/_form.html.twig') }}
+{% endblock %}

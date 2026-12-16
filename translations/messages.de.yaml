@@ -1,6 +1,11 @@
 nav:
     webcam: Webcam
     discover: Entdecken
+    businesses: Betriebe
+    manage_businesses: Betriebe verwalten
+    profile: Profil
+    logout: Abmelden
+    login: Anmelden
     language: Sprache
 
 home:
@@ -37,6 +42,85 @@ cards:
     nearby:
         title: In der Nähe
         text: Die ruhigeren Strände von Súa, Same und Tonsupa sind schnell erreicht. Der nächste Flughafen ist in Esmeraldas, und Busse aus Quito brauchen etwa sechs bis sieben Stunden.
+
+business:
+    title: Betriebe
+    intro: Restaurants, Hotels, Touren, Geschäfte und Dienstleistungen in Atacames.
+    browse: Betriebe anzeigen
+    all: Alle
+    filter: Nach Kategorie filtern
+    empty: Keine Betriebe gefunden.
+    details: Details
+    back: Alle Betriebe
+    address: Adresse
+    map: Auf der Karte anzeigen
+    phone: Telefon
+    whatsapp: Über WhatsApp schreiben
+    website: Website
+    hours: Öffnungszeiten
+    unpublished: Dieser Betrieb ist nicht veröffentlicht. Nur Redakteure sehen diese Seite.
+    category:
+        restaurant: Restaurants
+        bar: Bars
+        hotel: Hotels
+        tour: Touren
+        shop: Geschäfte
+        service: Dienstleistungen
+    editor:
+        index: Betriebe verwalten
+        new: Neuer Betrieb
+        edit_title: Betrieb bearbeiten
+        back: Zurück zur Liste
+        name: Name
+        category: Kategorie
+        status: Status
+        actions: Aktionen
+        published: Veröffentlicht
+        draft: Entwurf
+        show: Anzeigen
+        edit: Bearbeiten
+        save: Speichern
+        delete: Löschen
+        confirm_delete: Möchtest du diesen Betrieb löschen?
+        created: Der Betrieb wurde angelegt.
+        updated: Der Betrieb wurde gespeichert.
+        deleted: Der Betrieb wurde gelöscht.
+    form:
+        name: Name
+        category: Kategorie
+        choose_category: Kategorie auswählen
+        descriptionEs: Beschreibung (Spanisch)
+        descriptionEn: Beschreibung (Englisch)
+        descriptionDe: Beschreibung (Deutsch)
+        address: Adresse
+        latitude: Breitengrad
+        longitude: Längengrad
+        phone: Telefon
+        whatsapp: WhatsApp
+        website: Website
+        openingHours: Öffnungszeiten
+        photoFile: Foto
+        removePhoto: Foto entfernen
+        published: Veröffentlicht
+        help:
+            translation: Wenn das Feld leer ist, wird der spanische Text angezeigt.
+            latitude: Für den Link zur Karte, zum Beispiel 0.8689.
+            longitude: Für den Link zur Karte, zum Beispiel -79.8464.
+            whatsapp: Mit Landesvorwahl, zum Beispiel +593 99 123 4567.
+            photo: JPEG, PNG oder WebP, höchstens 2 MB.
+            published: Nur veröffentlichte Betriebe sind für Besucher sichtbar.
+
+login:
+    title: Anmelden
+    intro: Verwende dein Google-Konto.
+
+profile:
+    title: Benutzerprofil
+    identifier: Kennung
+    save: Speichern
+    saved: Deine Daten wurden gespeichert.
+    form:
+        user_name: Name
 
 footer:
     text: Sonne, Meer und Marimba an der Küste von Esmeraldas.

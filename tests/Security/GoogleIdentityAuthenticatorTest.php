@@ -15,6 +15,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Exception\AuthenticationException;
+use Symfony\Component\Translation\IdentityTranslator;
 
 #[AllowMockObjectsWithoutExpectations]
 class GoogleIdentityAuthenticatorTest extends TestCase
@@ -34,6 +35,7 @@ class GoogleIdentityAuthenticatorTest extends TestCase
             'test-google-client-id',
             $this->userResolver,
             $this->urlGenerator,
+            new IdentityTranslator(),
         );
     }
 

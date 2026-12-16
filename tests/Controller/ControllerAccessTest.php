@@ -19,9 +19,6 @@ class ControllerAccessTest extends ControllerBaseTest
         = [
             '.gitignore',
             'BaseController.php',
-            'Security/GoogleController.php',
-            'Security/GitHubController.php',
-            'Security/GitLabController.php',
         ];
 
     /**
@@ -38,8 +35,33 @@ class ControllerAccessTest extends ControllerBaseTest
                 'statusCodes' => ['GET' => 200],
                 'params' => ['{_locale}' => 'en'],
             ],
+            'app_business_directory' => [
+                'statusCodes' => ['GET' => 200],
+                'params' => ['{_locale}' => 'en', '{category}' => 'restaurant'],
+            ],
+            'app_business_index' => [
+                'params' => ['{_locale}' => 'en'],
+            ],
+            'app_business_new' => [
+                'params' => ['{_locale}' => 'en'],
+            ],
+            'app_business_edit' => [
+                'params' => ['{_locale}' => 'en'],
+            ],
+            'app_business_delete' => [
+                'params' => ['{_locale}' => 'en'],
+            ],
+            // The slug is created by the fixtures.
+            'app_business_show' => [
+                'statusCodes' => ['GET' => 200],
+                'params' => ['{_locale}' => 'en', '{slug}' => 'restaurante-de-ejemplo'],
+            ],
             'app_login' => [
                 'statusCodes' => ['GET' => 200],
+                'params' => ['{_locale}' => 'en'],
+            ],
+            'app_profile' => [
+                'params' => ['{_locale}' => 'en'],
             ],
             // Logout only accepts POST with a CSRF token, see LogoutTest.
             'app_logout' => [

@@ -11,7 +11,12 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
-#[Route('/login', name: 'app_login', methods: ['GET', 'POST'])]
+#[Route(
+    '/{_locale}/login',
+    name: 'app_login',
+    requirements: ['_locale' => '%app.locales%'],
+    methods: ['GET', 'POST'],
+)]
 class LoginFormController extends AbstractController
 {
     public function __invoke(
@@ -20,7 +25,7 @@ class LoginFormController extends AbstractController
         string $oauthGoogleId,
     ): Response {
         if ($this->getUser() instanceof UserInterface) {
-            return $this->redirectToRoute('app_default');
+            return $this->redirectToRoute('app_home');
         }
 
         return $this->render(

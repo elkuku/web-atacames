@@ -1,0 +1,4 @@
+business:
+    coordinates: Enter both latitude and longitude, or neither.
+    phone: Enter a phone number, for example +593 6 273 1234.
+    whatsapp: Enter the number with its country code, for example +593 99 123 4567.

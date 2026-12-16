@@ -1,6 +1,11 @@
 nav:
     webcam: Cámara web
     discover: Descubre
+    businesses: Negocios
+    manage_businesses: Administrar negocios
+    profile: Perfil
+    logout: Cerrar sesión
+    login: Iniciar sesión
     language: Idioma
 
 home:
@@ -37,6 +42,85 @@ cards:
     nearby:
         title: Cerca
         text: Las playas más tranquilas de Súa, Same y Tonsupa están a poca distancia. El aeropuerto más cercano está en Esmeraldas, y los buses desde Quito tardan unas seis a siete horas.
+
+business:
+    title: Negocios
+    intro: Restaurantes, hoteles, tours, tiendas y servicios en Atacames.
+    browse: Ver los negocios
+    all: Todos
+    filter: Filtrar por categoría
+    empty: No se encontraron negocios.
+    details: Detalles
+    back: Todos los negocios
+    address: Dirección
+    map: Ver en el mapa
+    phone: Teléfono
+    whatsapp: Escribir por WhatsApp
+    website: Sitio web
+    hours: Horario de atención
+    unpublished: Este negocio no está publicado. Solo los editores pueden ver esta página.
+    category:
+        restaurant: Restaurantes
+        bar: Bares
+        hotel: Hoteles
+        tour: Tours
+        shop: Tiendas
+        service: Servicios
+    editor:
+        index: Administrar negocios
+        new: Nuevo negocio
+        edit_title: Editar negocio
+        back: Volver a la lista
+        name: Nombre
+        category: Categoría
+        status: Estado
+        actions: Acciones
+        published: Publicado
+        draft: Borrador
+        show: Ver
+        edit: Editar
+        save: Guardar
+        delete: Eliminar
+        confirm_delete: ¿Quieres eliminar este negocio?
+        created: El negocio ha sido creado.
+        updated: El negocio ha sido guardado.
+        deleted: El negocio ha sido eliminado.
+    form:
+        name: Nombre
+        category: Categoría
+        choose_category: Elige una categoría
+        descriptionEs: Descripción (español)
+        descriptionEn: Descripción (inglés)
+        descriptionDe: Descripción (alemán)
+        address: Dirección
+        latitude: Latitud
+        longitude: Longitud
+        phone: Teléfono
+        whatsapp: WhatsApp
+        website: Sitio web
+        openingHours: Horario de atención
+        photoFile: Foto
+        removePhoto: Eliminar la foto
+        published: Publicado
+        help:
+            translation: Si el campo está vacío, se muestra el texto en español.
+            latitude: Para el enlace al mapa, por ejemplo 0.8689.
+            longitude: Para el enlace al mapa, por ejemplo -79.8464.
+            whatsapp: Con el código del país, por ejemplo +593 99 123 4567.
+            photo: JPEG, PNG o WebP, máximo 2 MB.
+            published: Los visitantes solo ven los negocios publicados.
+
+login:
+    title: Iniciar sesión
+    intro: Usa tu cuenta de Google.
+
+profile:
+    title: Perfil de usuario
+    identifier: Identificador
+    save: Guardar
+    saved: Tus datos han sido guardados.
+    form:
+        user_name: Nombre
 
 footer:
     text: Sol, mar y marimba en la costa de Esmeraldas.

@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'business.editor.index'|trans }}{% endblock %}
+
+{% block body %}
+    <h1>{{ 'business.editor.index'|trans }}</h1>
+    <div class="float-end">
+        <a class="btn btn-outline-success" href="{{ path('app_business_new') }}">{{ 'business.editor.new'|trans }}</a>
+    </div>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th>{{ 'business.editor.name'|trans }}</th>
+            <th>{{ 'business.editor.category'|trans }}</th>
+            <th>{{ 'business.editor.status'|trans }}</th>
+            <th>{{ 'business.editor.actions'|trans }}</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for business in businesses %}
+            <tr>
+                <td>{{ business.name }}</td>
+                <td>{{ business.category|trans }}</td>
+                <td>
+                    <span class="badge {{ business.published ? 'bg-success' : 'bg-secondary' }}">{{ (business.published ? 'business.editor.published' : 'business.editor.draft')|trans }}</span>
+                </td>
+                <td>
+                    <a href="{{ path('app_business_show', {_locale: app.request.locale, slug: business.slug}) }}">{{ 'business.editor.show'|trans }}</a>
+                    <a href="{{ path('app_business_edit', {id: business.id}) }}">{{ 'business.editor.edit'|trans }}</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">{{ 'business.empty'|trans }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -2,6 +2,8 @@
 framework:
     enabled_locales: ['en', 'de', 'es']
     set_content_language_from_locale: true
+    # For URLs without a language, such as the return address of the social logins.
+    set_locale_from_accept_language: true
 
 translation:
     default_path: '%kernel.project_dir%/translations'
