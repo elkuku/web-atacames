@@ -135,3 +135,30 @@ profile:
 
 footer:
     text: Sol, mar y marimba en la costa de Esmeraldas.
+
+privacy:
+    title: 'Privacidad'
+    intro: 'Esta página explica qué datos personales trata atacames.elkuku.dev y para qué. El sitio no muestra publicidad, no usa servicios de análisis y no vende datos.'
+    visit:
+        title: 'Cuando visitas el sitio'
+        text: 'El servidor web registra cada solicitud: dirección IP, hora, página solicitada, navegador y la página de la que vienes. El registro sirve para mantener seguro el sitio y encontrar errores. Los archivos de registro antiguos se eliminan automáticamente.'
+    login:
+        title: 'Cuando inicias sesión con Google'
+        text: 'No necesitas una cuenta para visitar el sitio. El inicio de sesión es para las personas que lo mantienen. Google nos envía entonces tu nombre, correo electrónico, foto de perfil e identificador de la cuenta de Google. Guardamos solo el correo electrónico y el identificador, para reconocer tu cuenta. También guardamos tu rol en el sitio y el nombre que escribas en tu perfil. No tenemos acceso a tu contraseña ni a otros datos de tu cuenta de Google. No compartimos los datos de Google y los usamos solo para el inicio de sesión.'
+    cookies:
+        title: 'Cookies'
+        text: 'Cuando inicias sesión, el sitio crea una cookie de sesión y otra que mantiene tu sesión abierta hasta un año. Al cerrar sesión se elimina la segunda. Si eliges el tema claro u oscuro, tu navegador lo recuerda; esa elección no se nos envía. Google puede crear sus propias cookies en la página de inicio de sesión.'
+    services:
+        title: 'Otros servicios'
+        text: 'La página de inicio de sesión carga el botón desde Google. El formulario para editar un negocio carga su mapa desde OpenStreetMap. Estos servicios reciben tu dirección IP. Los enlaces a Google Maps, WhatsApp y otros sitios web solo les envían datos cuando los abres.'
+    businesses:
+        title: 'Negocios del directorio'
+        text: 'El directorio muestra datos de contacto, ubicaciones y fotos de negocios. Si una entrada trata de tu negocio y quieres corregirla o eliminarla, escríbenos.'
+    storage:
+        title: 'Dónde se guardan los datos'
+        text: 'El sitio funciona en un servidor de la empresa de alojamiento IONOS en Estados Unidos. También se guardan copias cifradas de la base de datos en Backblaze. Después de eliminar datos del sitio, pueden permanecer en las copias de seguridad hasta un año.'
+    rights:
+        title: 'Tus derechos'
+        text: 'Puedes preguntar qué datos tuyos hemos guardado y pedir que se corrijan o eliminen, incluida tu cuenta. Basta con un correo electrónico.'
+    contact: 'El responsable del sitio es Nikolai Plath. Contacto:'
+    updated: 'Última actualización: 17 de diciembre de 2026'

@@ -135,3 +135,30 @@ profile:
 
 footer:
     text: Sonne, Meer und Marimba an der Küste von Esmeraldas.
+
+privacy:
+    title: 'Datenschutz'
+    intro: 'Diese Seite erklärt, welche personenbezogenen Daten atacames.elkuku.dev verarbeitet und wofür. Die Website zeigt keine Werbung, nutzt keine Analysedienste und verkauft keine Daten.'
+    visit:
+        title: 'Wenn du die Website besuchst'
+        text: 'Der Webserver protokolliert jede Anfrage: IP-Adresse, Uhrzeit, aufgerufene Seite, Browser und die Seite, von der du kommst. Das Protokoll dient dazu, die Website sicher zu halten und Fehler zu finden. Alte Protokolldateien werden automatisch gelöscht.'
+    login:
+        title: 'Wenn du dich mit Google anmeldest'
+        text: 'Für den Besuch der Website brauchst du kein Konto. Die Anmeldung ist für die Personen gedacht, die sie pflegen. Google schickt uns dann deinen Namen, deine E-Mail-Adresse, dein Profilbild und die ID deines Google-Kontos. Wir speichern davon nur die E-Mail-Adresse und die Konto-ID, um dein Konto wiederzuerkennen. Außerdem speichern wir deine Rolle auf der Website und den Namen, den du in deinem Profil einträgst. Auf dein Passwort und andere Daten deines Google-Kontos haben wir keinen Zugriff. Wir geben die Daten von Google nicht weiter und nutzen sie nur für die Anmeldung.'
+    cookies:
+        title: 'Cookies'
+        text: 'Wenn du dich anmeldest, setzt die Website ein Sitzungs-Cookie und ein Cookie, das dich bis zu einem Jahr angemeldet hält. Beim Abmelden wird das zweite gelöscht. Wenn du das helle oder dunkle Design wählst, merkt sich das dein Browser; diese Auswahl wird nicht an uns gesendet. Google kann auf der Anmeldeseite eigene Cookies setzen.'
+    services:
+        title: 'Andere Dienste'
+        text: 'Die Anmeldeseite lädt die Schaltfläche zum Anmelden von Google. Das Formular zum Bearbeiten eines Betriebs lädt seine Karte von OpenStreetMap. Diese Dienste erhalten deine IP-Adresse. Links zu Google Maps, WhatsApp und anderen Websites senden erst dann Daten dorthin, wenn du sie öffnest.'
+    businesses:
+        title: 'Betriebe im Verzeichnis'
+        text: 'Das Verzeichnis zeigt Kontaktdaten, Standorte und Fotos von Betrieben. Wenn ein Eintrag deinen Betrieb betrifft und du ihn berichtigen oder entfernen lassen möchtest, schreib uns.'
+    storage:
+        title: 'Wo die Daten gespeichert sind'
+        text: 'Die Website läuft auf einem Server des Anbieters IONOS in den USA. Verschlüsselte Kopien der Datenbank liegen außerdem bei Backblaze. Daten, die auf der Website gelöscht wurden, können noch bis zu einem Jahr in den Sicherungen enthalten sein.'
+    rights:
+        title: 'Deine Rechte'
+        text: 'Du kannst erfahren, welche Daten wir über dich gespeichert haben, und sie berichtigen oder löschen lassen, auch dein Konto. Eine E-Mail genügt.'
+    contact: 'Betreiber der Website ist Nikolai Plath. Kontakt:'
+    updated: 'Stand: 17. Dezember 2026'

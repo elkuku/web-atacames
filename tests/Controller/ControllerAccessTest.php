@@ -35,6 +35,10 @@ class ControllerAccessTest extends ControllerBaseTest
                 'statusCodes' => ['GET' => 200],
                 'params' => ['{_locale}' => 'en'],
             ],
+            'app_privacy' => [
+                'statusCodes' => ['GET' => 200],
+                'params' => ['{_locale}' => 'en'],
+            ],
             'app_business_directory' => [
                 'statusCodes' => ['GET' => 200],
                 'params' => ['{_locale}' => 'en', '{category}' => 'restaurant'],

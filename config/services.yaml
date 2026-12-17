@@ -11,6 +11,8 @@ parameters:
     app.locales: 'en|de|es'
     # Below public/, so the web server delivers the photos.
     app.business_photo_dir: '%kernel.project_dir%/public/uploads/businesses'
+    # Shown on the privacy page.
+    app.contact_email: 'elkuku.code@gmail.com'
 
 services:
     # default configuration for services in *this* file

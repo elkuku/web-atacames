@@ -57,6 +57,32 @@ class DefaultControllerTest extends WebTestCase
         self::assertSelectorExists(\sprintf('.language-switcher a.active[hreflang="%s"]', $locale));
     }
 
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function privacyProvider(): iterable
+    {
+        yield 'English' => ['en', 'Privacy'];
+        yield 'German' => ['de', 'Datenschutz'];
+        yield 'Spanish' => ['es', 'Privacidad'];
+    }
+
+    #[DataProvider('privacyProvider')]
+    public function testPrivacyPageIsPublicAndTranslated(string $locale, string $title): void
+    {
+        $client = static::createClient();
+
+        $client->request(Request::METHOD_GET, '/'.$locale);
+        $client->clickLink($title);
+
+        self::assertResponseIsSuccessful();
+        self::assertRouteSame('app_privacy');
+        self::assertSelectorTextSame('article h1', $title);
+        self::assertSelectorExists('main a[href^="mailto:"]');
+        // A missing translation shows its key.
+        self::assertSelectorTextNotContains('main', 'privacy.');
+    }
+
     public function testLanguageSwitcherLinksToTheSamePageInEachLanguage(): void
     {
         $client = static::createClient();

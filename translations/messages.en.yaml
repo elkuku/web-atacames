@@ -135,3 +135,30 @@ profile:
 
 footer:
     text: Sun, sea and marimba on the coast of Esmeraldas.
+
+privacy:
+    title: 'Privacy'
+    intro: 'This page explains which personal data atacames.elkuku.dev processes and why. The site shows no advertising, does not use analytics services and does not sell data.'
+    visit:
+        title: 'When you visit the site'
+        text: 'The web server logs each request: IP address, time, requested page, browser and the page you came from. The log is used to keep the site secure and to find errors. Old log files are deleted automatically.'
+    login:
+        title: 'When you sign in with Google'
+        text: 'You do not need an account to visit the site. Signing in is for the people who maintain it. Google then sends us your name, email address, profile picture and Google account ID. We store only the email address and the account ID, to recognise your account. We also store your role on the site and the name you enter in your profile. We have no access to your password or to other data in your Google account. We do not pass the data from Google on, and use it only for signing in.'
+    cookies:
+        title: 'Cookies'
+        text: 'When you sign in, the site sets a session cookie and a cookie that keeps you signed in for up to one year. Signing out deletes the second one. If you choose the light or dark theme, your browser remembers it; this choice is not sent to us. Google can set its own cookies on the sign-in page.'
+    services:
+        title: 'Other services'
+        text: 'The sign-in page loads the sign-in button from Google. The form for editing a business loads its map from OpenStreetMap. These services receive your IP address. Links to Google Maps, WhatsApp and other websites only send data to them when you open them.'
+    businesses:
+        title: 'Businesses in the directory'
+        text: 'The directory shows contact details, locations and photos of businesses. If an entry is about your business and you want to correct or remove it, write to us.'
+    storage:
+        title: 'Where the data is stored'
+        text: 'The site runs on a server of the hosting company IONOS in the USA. Encrypted copies of the database are also stored at Backblaze. After data is deleted from the site, it can remain in the backups for up to one year.'
+    rights:
+        title: 'Your rights'
+        text: 'You can ask which data we have stored about you, and have it corrected or deleted, including your account. An email is enough.'
+    contact: 'The site is run by Nikolai Plath. Contact:'
+    updated: 'Last updated: 17 December 2026'

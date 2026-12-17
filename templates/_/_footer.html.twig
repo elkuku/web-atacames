@@ -5,6 +5,7 @@
     <div class="footer-body py-3">
         <div class="container d-flex flex-wrap justify-content-between gap-2">
             <span>🌴 {{ 'footer.text'|trans }}</span>
+            <a href="{{ path('app_privacy') }}">{{ 'privacy.title'|trans }}</a>
             <span>
                 {% if git_commit() %}<span title="{{ git_commit_details().subject ?? '' }}">v {{ git_commit()|slice(0, 7) }}</span> - {% endif %}Made with ❤️ and <a href="https://symfony.com">
                     <twig:ux:icon name="fa-brands:symfony" /> Symfony
