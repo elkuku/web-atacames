@@ -49,6 +49,7 @@ symfony console user-admin  # Interactive user management CLI
 - **`User`** (`user` table, always quoted in raw SQL because `USER` is reserved in PostgreSQL) — single entity, implements `UserInterface`. Uses `identifier` (unique string) as the username. OAuth IDs (`googleId`, `gitHubId`, `gitLabId`) are nullable. Role is stored via `UserRole` enum.
 - **`UserRole`** enum — `ROLE_USER` (default), `ROLE_EDITOR` (maintains the business directory) and `ROLE_ADMIN` (includes `ROLE_EDITOR`, see `role_hierarchy`).
 - **`Business`** — entry of the public directory, with a `BusinessCategory` enum. The slug is set once on creation.
+- **`BusinessPhoto`** — photo of a business, sorted by `position`; the first one is the cover. `BusinessPhotoStorage` stores the files and deletes a file when its entity is removed.
 
 ### Controllers
 Single-action controller pattern under `src/Controller/`:

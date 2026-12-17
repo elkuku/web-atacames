@@ -47,24 +47,24 @@ class BusinessDirectoryTest extends WebTestCase
     }
 
     /**
-     * @return iterable<string, array{string, string, string}>
+     * @return iterable<string, array{string, string}>
      */
     public static function localeProvider(): iterable
     {
-        yield 'English' => ['en', 'A made-up restaurant', 'Opening hours'];
-        yield 'German' => ['de', 'Ein erfundenes Restaurant', 'Öffnungszeiten'];
-        yield 'Spanish' => ['es', 'Un restaurante inventado', 'Horario de atención'];
+        yield 'English' => ['en', 'Opening hours'];
+        yield 'German' => ['de', 'Öffnungszeiten'];
+        yield 'Spanish' => ['es', 'Horario de atención'];
     }
 
     #[DataProvider('localeProvider')]
-    public function testBusinessPageIsTranslated(string $locale, string $description, string $label): void
+    public function testBusinessPageIsTranslated(string $locale, string $label): void
     {
         $client = static::createClient();
         $client->request('GET', \sprintf('/%s/business/restaurante-de-ejemplo', $locale));
 
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1.section-title', 'Restaurante de Ejemplo');
-        self::assertSelectorTextContains('.business-text', $description);
+        self::assertSelectorTextContains('.business-text', 'Un restaurante inventado');
         self::assertSelectorTextContains('dl', $label);
         self::assertSelectorExists('a[href="https://wa.me/593990000000"]');
         self::assertSelectorExists('a[href$="query=0.8689,-79.8464"]');

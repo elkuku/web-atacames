@@ -257,6 +257,10 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  * @psalm-type WebLinkConfig = bool|array{ // Web links configuration
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
  * }
+ * @psalm-type LockConfig = Param|bool|string|array{
+ *     enabled?: bool|Param, // Resolved at compile time // Default: true
+ *     resources?: Param|string|array<Param|string|list<mixed>>,
+ * }
  * @psalm-type MessengerConfig = bool|array{
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
  *     routing?: array<Param|string|list<scalar|Param|null>>,
@@ -643,7 +647,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     property_info?: PropertyInfoConfig,
  *     cache?: CacheConfig,
  *     web_link?: WebLinkConfig,
- *     lock?: mixed,
+ *     lock?: LockConfig,
  *     semaphore?: mixed,
  *     messenger?: MessengerConfig,
  *     scheduler?: mixed,
@@ -1863,6 +1867,45 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         deploy_log?: scalar|Param|null, // The log file bin/deploy writes to. // Default: "%kernel.project_dir%/var/log/deploy.log"
  *     },
  * }
+ * @psalm-type UxMapConfig = array{
+ *     renderer?: scalar|Param|null, // Default: null
+ *     google_maps?: array{
+ *         default_map_id?: scalar|Param|null, // Default: null
+ *     },
+ * }
+ * @psalm-type UxUploadConfig = array{
+ *     storage?: "local"|"flysystem"|Param, // Storage backend to use (local, flysystem) // Default: "local"
+ *     deployment?: "single_node"|"distributed"|Param, // Default: "single_node"
+ *     shared_lock?: bool|Param, // Assert that framework.lock uses a store shared by every application node // Default: false
+ *     flysystem_service?: scalar|Param|null, // Flysystem filesystem service ID to use when "storage: flysystem" (e.g. a service from league/flysystem-bundle). Required for the flysystem backend; never autowired by type. // Default: null
+ *     temp_dir?: scalar|Param|null, // Temporary directory for chunk assembly // Default: "%kernel.project_dir%/var/uploads/tmp"
+ *     completed_prefix?: scalar|Param|null, // Single storage prefix for assembled temporary uploads // Default: ".tmp/completed"
+ *     chunk_size?: scalar|Param|null, // Size of each chunk (e.g. 5M, 10M) // Default: "5M"
+ *     parallel_chunks?: int|Param, // Default: 3
+ *     signature_expiry?: int|Param, // Time in seconds before signed URLs expire // Default: 3600
+ *     form_token_ttl?: int|Param, // Maximum lifetime in seconds of the signed token stored in a submitted form; also capped by completed_ttl // Default: 86400
+ *     completed_ttl?: int|Param, // Time in seconds before an assembled temporary upload expires // Default: 86400
+ *     max_pending_per_owner?: int|Param, // Default: 1000
+ *     compression?: bool|Param, // Enable gzip compression for chunks // Default: false
+ *     integrity_algorithm?: "sha256"|"sha384"|"sha512"|Param, // Hash algorithm used for optional end-to-end file integrity verification // Default: "sha256"
+ *     max_size?: scalar|Param|null, // Maximum file size enforced server-side (0 = no limit, e.g. "100M") // Default: 104857600
+ *     allowed_types?: list<scalar|Param|null>,
+ *     allow_anonymous?: bool|Param, // Accept uploads from visitors that Security cannot identify. Leave disabled unless the endpoints are meant to be public, and pair it with a rate_limiter and an UploadContextResolverInterface // Default: false
+ *     rate_limiter?: scalar|Param|null, // Service ID of a named framework.rate_limiter factory used to throttle upload initialization (for example "limiter.ux_upload_init") // Default: null
+ *     local_storage?: array{
+ *         directory?: scalar|Param|null, // Default: "%kernel.project_dir%/var/uploads"
+ *     },
+ *     uploaders?: array<array{ // Default: []
+ *         max_size?: scalar|Param|null, // Maximum file size for this uploader (inherits global if null) // Default: null
+ *         allowed_types?: null|list<scalar|Param|null>,
+ *         chunk_size?: scalar|Param|null, // Chunk size for this uploader (inherits global if null) // Default: null
+ *         parallel_chunks?: int|Param|null, // Number of parallel chunks for this uploader (inherits global if null) // Default: null
+ *         compression?: bool|Param|null, // Enable compression for this uploader (inherits global if null) // Default: null
+ *         integrity_algorithm?: "sha256"|"sha384"|"sha512"|Param, // Integrity algorithm for this uploader (inherits global if null) // Default: null
+ *         completed_ttl?: int|Param|null, // Completed temporary upload TTL for this uploader (inherits global if null) // Default: null
+ *         max_pending_per_owner?: int|Param|null, // Default: null
+ *     }>,
+ * }
  * @psalm-type ConfigType = array{
  *     imports?: ImportsConfig,
  *     parameters?: ParametersConfig,
@@ -1874,6 +1917,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     validation?: ValidationConfig,
  *     translation?: TranslationConfig,
  *     web_link?: WebLinkConfig,
+ *     lock?: LockConfig,
  *     messenger?: MessengerConfig,
  *     type_info?: TypeInfoConfig,
  *     property_access?: PropertyAccessConfig,
@@ -1893,6 +1937,8 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     ux_icons?: UxIconsConfig,
  *     twig_component?: TwigComponentConfig,
  *     elkuku_symfony_utils?: ElkukuSymfonyUtilsConfig,
+ *     ux_map?: UxMapConfig,
+ *     ux_upload?: UxUploadConfig,
  *     "when@dev"?: array{
  *         imports?: ImportsConfig,
  *         parameters?: ParametersConfig,
@@ -1904,6 +1950,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         validation?: ValidationConfig,
  *         translation?: TranslationConfig,
  *         web_link?: WebLinkConfig,
+ *         lock?: LockConfig,
  *         messenger?: MessengerConfig,
  *         type_info?: TypeInfoConfig,
  *         property_access?: PropertyAccessConfig,
@@ -1927,6 +1974,8 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         twig_component?: TwigComponentConfig,
  *         doctrine_diagram?: DoctrineDiagramConfig,
  *         elkuku_symfony_utils?: ElkukuSymfonyUtilsConfig,
+ *         ux_map?: UxMapConfig,
+ *         ux_upload?: UxUploadConfig,
  *     },
  *     "when@prod"?: array{
  *         imports?: ImportsConfig,
@@ -1939,6 +1988,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         validation?: ValidationConfig,
  *         translation?: TranslationConfig,
  *         web_link?: WebLinkConfig,
+ *         lock?: LockConfig,
  *         messenger?: MessengerConfig,
  *         type_info?: TypeInfoConfig,
  *         property_access?: PropertyAccessConfig,
@@ -1958,6 +2008,8 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         ux_icons?: UxIconsConfig,
  *         twig_component?: TwigComponentConfig,
  *         elkuku_symfony_utils?: ElkukuSymfonyUtilsConfig,
+ *         ux_map?: UxMapConfig,
+ *         ux_upload?: UxUploadConfig,
  *     },
  *     "when@test"?: array{
  *         imports?: ImportsConfig,
@@ -1970,6 +2022,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         validation?: ValidationConfig,
  *         translation?: TranslationConfig,
  *         web_link?: WebLinkConfig,
+ *         lock?: LockConfig,
  *         messenger?: MessengerConfig,
  *         type_info?: TypeInfoConfig,
  *         property_access?: PropertyAccessConfig,
@@ -1991,6 +2044,8 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         twig_component?: TwigComponentConfig,
  *         doctrine_diagram?: DoctrineDiagramConfig,
  *         elkuku_symfony_utils?: ElkukuSymfonyUtilsConfig,
+ *         ux_map?: UxMapConfig,
+ *         ux_upload?: UxUploadConfig,
  *     },
  *     ...<string, ExtensionType|array{ // extra keys must follow the when@%env% pattern or match an extension alias
  *         imports?: ImportsConfig,

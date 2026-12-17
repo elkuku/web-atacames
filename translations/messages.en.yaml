@@ -59,6 +59,10 @@ business:
     website: Website
     hours: Opening hours
     unpublished: This business is not published. Only editors can see this page.
+    photo:
+        alt: '%name%, photo %number% of %count%'
+        previous: Previous photo
+        next: Next photo
     category:
         restaurant: Restaurants
         bar: Bars
@@ -89,9 +93,7 @@ business:
         name: Name
         category: Category
         choose_category: Choose a category
-        descriptionEs: Description (Spanish)
-        descriptionEn: Description (English)
-        descriptionDe: Description (German)
+        description: Description (Spanish)
         address: Address
         latitude: Latitude
         longitude: Longitude
@@ -99,15 +101,24 @@ business:
         whatsapp: WhatsApp
         website: Website
         openingHours: Opening hours
-        photoFile: Photo
-        removePhoto: Remove the photo
+        photos: Photos
+        photoFiles: Add photos
+        photo:
+            position: Position
+            remove: Remove
+            cover: Cover
+            make_cover: Use as cover
+            earlier: Move forward
+            later: Move back
+            none: No photos yet.
         published: Published
+        placeholder:
+            latitude: '0.8689'
+            longitude: '-79.8464'
         help:
-            translation: The Spanish text is shown if this is empty.
-            latitude: For the map link, for example 0.8689.
-            longitude: For the map link, for example -79.8464.
+            map: Click the map or drag the marker to set the location.
             whatsapp: With the country code, for example +593 99 123 4567.
-            photo: JPEG, PNG or WebP, at most 2 MB.
+            photos: JPEG, PNG or WebP. Up to 20 at once. Large photos are shrunk to 1600 pixels.
             published: Only published businesses are visible to visitors.
 
 login:

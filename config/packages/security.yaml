@@ -45,6 +45,8 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
+        # The bundle accepts uploads from every signed-in user.
+        - { path: ^/_ux/upload, roles: ROLE_EDITOR }
         # - { path: ^/admin, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
 

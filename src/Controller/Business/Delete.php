@@ -7,7 +7,6 @@ namespace App\Controller\Business;
 use App\Controller\BaseController;
 use App\Entity\Business;
 use App\Enum\UserRole;
-use App\Service\BusinessPhotoStorage;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -28,11 +27,9 @@ final class Delete extends BaseController
         Request $request,
         Business $business,
         EntityManagerInterface $entityManager,
-        BusinessPhotoStorage $photoStorage,
         TranslatorInterface $translator,
     ): Response {
         if ($this->isCsrfTokenValid('delete'.$business->id, $request->getPayload()->getString('_token'))) {
-            $photoStorage->remove($business);
             $entityManager->remove($business);
             $entityManager->flush();
 

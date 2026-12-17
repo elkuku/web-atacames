@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Controller;
 
 use App\Entity\Business;
+use App\Entity\BusinessPhoto;
 use App\Enum\BusinessCategory;
 use App\Repository\BusinessRepository;
 use App\Repository\UserRepository;
@@ -13,6 +14,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 /**
  * The pages where editors maintain the directory.
@@ -42,7 +44,8 @@ class BusinessControllerTest extends WebTestCase
 
     protected function tearDown(): void
     {
-        new Filesystem()->remove($this->photoDir);
+        // The photos and the temporary files of UX Upload.
+        new Filesystem()->remove(\dirname(__DIR__, 2).'/var/test-uploads');
         /** @var EntityManagerInterface $entityManager */
         $entityManager = self::getContainer()->get(EntityManagerInterface::class);
         $entityManager->createQuery("DELETE FROM App\Entity\Business b WHERE b.name LIKE 'Test%'")->execute();
@@ -101,57 +104,124 @@ class BusinessControllerTest extends WebTestCase
 
     public function testCreateEditAndDelete(): void
     {
-        $this->client->request('GET', '/en/editor/businesses/new');
-        $this->client->submitForm('Save', [
+        $this->save('/en/editor/businesses/new', [
             'business[name]' => 'Test Café Ñandú',
             'business[category]' => 'restaurant',
-            'business[descriptionEs]' => 'Café y ceviche',
+            'business[description]' => 'Café y ceviche',
             'business[latitude]' => '0.868900',
             'business[longitude]' => '-79.846400',
             'business[whatsapp]' => '+593 99 123 4567',
-            'business[photoFile]' => $this->createPhoto(),
             'business[published]' => '1',
-        ]);
+        ], 2);
         self::assertResponseRedirects('/en/editor/businesses');
 
         $business = $this->reload('test-cafe-nandu');
         self::assertSame(BusinessCategory::RESTAURANT, $business->category);
         self::assertSame(-79.8464, $business->longitude);
         self::assertTrue($business->published);
-        self::assertNotNull($business->photo);
-        self::assertFileExists($this->photoDir.'/'.$business->photo);
+        $files = $this->getFileNames($business);
+        self::assertCount(2, $files);
+        $this->assertStoredFiles($files);
 
-        // The slug stays the same, and the photo is removed with its file.
+        // The slug stays the same.
         $this->client->request('GET', \sprintf('/en/editor/businesses/%d/edit', $business->id));
         $this->client->submitForm('Save', [
             'business[name]' => 'Test Renamed',
-            'business[removePhoto]' => '1',
         ]);
         self::assertResponseRedirects('/en/editor/businesses');
-        self::assertFileDoesNotExist($this->photoDir.'/'.$business->photo);
 
         $business = $this->reload('test-cafe-nandu');
         self::assertSame('Test Renamed', $business->name);
-        self::assertNull($business->photo);
+        self::assertSame($files, $this->getFileNames($business));
 
         $this->client->request('GET', \sprintf('/en/editor/businesses/%d/edit', $business->id));
         $this->client->submitForm('Delete');
         self::assertResponseRedirects('/en/editor/businesses');
         self::assertNull($this->businesses->findOneBy(['slug' => 'test-cafe-nandu']));
+        $this->assertStoredFiles([]);
     }
 
-    public function testNewPhotoReplacesTheOldFile(): void
+    public function testPhotosAreReorderedRemovedAndAddedInOneRequest(): void
     {
-        $this->createBusiness(['business[photoFile]' => $this->createPhoto()]);
+        $this->createBusiness(photos: 3);
         $business = $this->reload('test');
-        $oldPhoto = $business->photo;
+        [$first, $second, $third] = $business->photos->toArray();
 
-        $this->client->request('GET', \sprintf('/en/editor/businesses/%d/edit', $business->id));
-        $this->client->submitForm('Save', ['business[photoFile]' => $this->createPhoto()]);
+        $this->save(\sprintf('/en/editor/businesses/%d/edit', $business->id), [
+            \sprintf('business[photos][%d][position]', $first->id) => '1',
+            \sprintf('business[photos][%d][remove]', $second->id) => '1',
+            \sprintf('business[photos][%d][position]', $third->id) => '0',
+        ], 1);
         self::assertResponseRedirects('/en/editor/businesses');
 
-        self::assertFileDoesNotExist($this->photoDir.'/'.$oldPhoto);
-        self::assertFileExists($this->photoDir.'/'.$this->reload('test')->photo);
+        $business = $this->reload('test');
+        $files = $this->getFileNames($business);
+        self::assertCount(3, $files);
+        self::assertSame([$third->fileName, $first->fileName], \array_slice($files, 0, 2));
+        self::assertSame($third->fileName, $business->getCover()?->fileName);
+        $this->assertStoredFiles($files);
+    }
+
+    public function testUploadedPhotosAreKeptAfterAnInvalidField(): void
+    {
+        $this->createBusiness(['business[name]' => ''], 2);
+        self::assertResponseStatusCodeSame(422);
+
+        $crawler = $this->client->getCrawler();
+        $form = $crawler->selectButton('Save')->form(['business[name]' => 'Test']);
+        $values = $form->getPhpValues();
+        // JavaScript enables this field and submits it instead of the files.
+        $values['business']['photoFiles'] = $crawler->filter('#business_photoFiles_token')->attr('value');
+        $this->client->request('POST', $form->getUri(), $values);
+
+        self::assertResponseRedirects('/en/editor/businesses');
+        $files = $this->getFileNames($this->reload('test'));
+        self::assertCount(2, $files);
+        $this->assertStoredFiles($files);
+    }
+
+    public function testOnlyEditorsCanUpload(): void
+    {
+        $this->client->request('POST', '/_ux/upload');
+        self::assertResponseStatusCodeSame(403, 'An editor needs the CSRF token.');
+        self::assertResponseHeaderSame('Content-Type', 'application/json');
+
+        $this->login('user');
+        $this->client->request('POST', '/_ux/upload');
+        self::assertResponseStatusCodeSame(403);
+        self::assertStringNotContainsString('application/json', (string) $this->client->getResponse()->headers->get('Content-Type'));
+    }
+
+    public function testPhotoOfAnotherBusinessCannotBeRemoved(): void
+    {
+        $this->createBusiness(photos: 1);
+        $this->createBusiness();
+        $photo = $this->reload('test')->getCover();
+        self::assertNotNull($photo);
+
+        $crawler = $this->client->request('GET', \sprintf('/en/editor/businesses/%d/edit', $this->reload('test-2')->id));
+        $form = $crawler->selectButton('Save')->form();
+        $values = $form->getPhpValues();
+        $values['business']['photos'][$photo->id] = ['position' => '0', 'remove' => '1'];
+        $this->client->request('POST', $form->getUri(), $values);
+
+        self::assertResponseStatusCodeSame(422);
+        $this->assertStoredFiles([$photo->fileName]);
+    }
+
+    public function testPublicPagesShowThePhotos(): void
+    {
+        $this->createBusiness(['business[published]' => '1'], 2);
+        [$cover, $other] = $this->getFileNames($this->reload('test'));
+
+        $this->client->request('GET', '/en/business/test');
+        self::assertSelectorCount(2, '.carousel-item');
+        self::assertSelectorExists(\sprintf('.carousel-item.active img[src$="%s"]', $cover));
+
+        $this->client->request('GET', '/en/businesses/bar');
+        self::assertSelectorCount(1, 'article img');
+        self::assertSelectorExists(\sprintf('article img[src$="%s"]', $cover));
+        self::assertSelectorNotExists(\sprintf('img[src$="%s"]', $other));
     }
 
     public function testSameNameGetsAnotherSlug(): void
@@ -164,20 +234,20 @@ class BusinessControllerTest extends WebTestCase
     }
 
     /**
-     * @return iterable<string, array{array<string, string>, string}>
+     * @return iterable<string, array{array<string, string|list<string>>, string}>
      */
     public static function invalidDataProvider(): iterable
     {
         yield 'No name' => [['business[name]' => ''], 'This value should not be blank.'];
-        yield 'No description' => [['business[descriptionEs]' => ''], 'This value should not be blank.'];
+        yield 'No description' => [['business[description]' => ''], 'This value should not be blank.'];
         yield 'WhatsApp without country code' => [['business[whatsapp]' => '0991234567'], 'with its country code'];
         yield 'Latitude only' => [['business[latitude]' => '0.8'], 'both latitude and longitude'];
         yield 'Script as website' => [['business[website]' => 'javascript:alert(1)'], 'This value is not a valid URL.'];
-        yield 'Text file as photo' => [['business[photoFile]' => __FILE__], 'The mime type of the file is invalid'];
+        yield 'Text file as photo' => [['business[photoFiles]' => [__FILE__]], 'MIME type "text/x-php" is not allowed'];
     }
 
     /**
-     * @param array<string, string> $values
+     * @param array<string, string|list<string>> $values
      */
     #[DataProvider('invalidDataProvider')]
     public function testInvalidDataIsRejected(array $values, string $message): void
@@ -238,7 +308,7 @@ class BusinessControllerTest extends WebTestCase
         $this->client->submitForm('Guardar', [
             'business[name]' => 'Test',
             'business[category]' => 'bar',
-            'business[descriptionEs]' => 'Un bar',
+            'business[description]' => 'Un bar',
             'business[latitude]' => $latitude,
             'business[longitude]' => $longitude,
         ]);
@@ -277,6 +347,11 @@ class BusinessControllerTest extends WebTestCase
 
     private function reload(string $slug): Business
     {
+        // Without this, Doctrine returns the objects of the last request instead of the stored data.
+        /** @var EntityManagerInterface $entityManager */
+        $entityManager = self::getContainer()->get(EntityManagerInterface::class);
+        $entityManager->clear();
+
         /** @var BusinessRepository $businesses */
         $businesses = self::getContainer()->get(BusinessRepository::class);
         $business = $businesses->findOneBy(['slug' => $slug]);
@@ -286,20 +361,57 @@ class BusinessControllerTest extends WebTestCase
     }
 
     /**
-     * @param array<string, string> $values
+     * @param array<string, string|list<string>> $values
      */
-    private function createBusiness(array $values = []): void
+    private function createBusiness(array $values = [], int $photos = 0): void
     {
-        $this->client->request('GET', '/en/editor/businesses/new');
-        $this->client->submitForm('Save', $values + [
+        $this->save('/en/editor/businesses/new', $values + [
             'business[name]' => 'Test',
             'business[category]' => 'bar',
-            'business[descriptionEs]' => 'Un bar',
-        ]);
+            'business[description]' => 'Un bar',
+        ], $photos);
     }
 
-    private function createPhoto(): string
+    /**
+     * @param array<string, string|list<string>> $values
+     */
+    private function save(string $uri, array $values, int $photos = 0): void
     {
-        return __DIR__.'/../../assets/images/webcam.jpg';
+        $form = $this->client->request('GET', $uri)->selectButton('Save')->form($values);
+        $files = $form->getPhpFiles();
+
+        // The crawler fills only one file into a field for several files.
+        for ($i = 0; $i < $photos; ++$i) {
+            $files['business']['photoFiles'][$i] = $this->createPhoto();
+        }
+
+        $this->client->request('POST', $form->getUri(), $form->getPhpValues(), $files);
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function getFileNames(Business $business): array
+    {
+        return \array_values($business->photos->map(static fn (BusinessPhoto $photo): string => $photo->fileName)->toArray());
+    }
+
+    /**
+     * @param list<string> $expected
+     */
+    private function assertStoredFiles(array $expected): void
+    {
+        $files = \array_map(\basename(...), \glob($this->photoDir.'/*') ?: []);
+        self::assertEqualsCanonicalizing($expected, $files);
+    }
+
+    private function createPhoto(): UploadedFile
+    {
+        // The application moves the uploaded file, so it gets a copy.
+        $filesystem = new Filesystem();
+        $path = $filesystem->tempnam(\sys_get_temp_dir(), 'photo');
+        $filesystem->copy(__DIR__.'/../../assets/images/webcam.jpg', $path, true);
+
+        return new UploadedFile($path, 'webcam.jpg', test: true);
     }
 }

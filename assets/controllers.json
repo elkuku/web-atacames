@@ -1,4 +1,24 @@
 {
-    "controllers": [],
+    "controllers": {
+        "@symfony/ux-leaflet-map": {
+            "map": {
+                "enabled": true,
+                "fetch": "lazy"
+            }
+        },
+        "@symfony/ux-upload": {
+            "upload": {
+                "enabled": true,
+                "fetch": "eager",
+                "autoimport": {
+                    "@symfony/ux-upload/dist/style.min.css": true
+                }
+            },
+            "live-upload": {
+                "enabled": true,
+                "fetch": "lazy"
+            }
+        }
+    },
     "entrypoints": []
 }

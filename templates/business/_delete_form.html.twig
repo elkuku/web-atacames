@@ -1,4 +1,4 @@
 <form method="post" action="{{ path('app_business_delete', {'id': business.id}) }}" data-confirm="{{ 'business.editor.confirm_delete'|trans }}" onsubmit="return confirm(this.dataset.confirm);">
     <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ business.id) }}">
-    <button class="btn btn-outline-danger">{{ 'business.editor.delete'|trans }}</button>
+    <button class="btn btn-sm btn-outline-danger">{{ 'business.editor.delete'|trans }}</button>
 </form>

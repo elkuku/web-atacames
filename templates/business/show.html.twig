@@ -23,10 +23,31 @@
 
     <div class="row g-4 mb-5">
         <div class="col-lg-7">
-            {% if business.photo %}
-                <img src="{{ asset('uploads/businesses/' ~ business.photo) }}" alt="{{ business.name }}" class="img-fluid rounded mb-3">
+            {% if business.photos|length %}
+                <div id="photos" class="carousel slide business-photos mb-3">
+                    <div class="carousel-inner">
+                        {% for photo in business.photos %}
+                            <div class="carousel-item{{ loop.first ? ' active' }}">
+                                <a href="{{ asset('uploads/businesses/' ~ photo.fileName) }}" target="_blank">
+                                    <img src="{{ asset('uploads/businesses/' ~ photo.fileName) }}" {{ loop.first ? '' : 'loading="lazy"' }}
+                                         alt="{{ 'business.photo.alt'|trans({'%name%': business.name, '%number%': loop.index, '%count%': loop.length}) }}">
+                                </a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    {% if business.photos|length > 1 %}
+                        <button class="carousel-control-prev" type="button" data-bs-target="#photos" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">{{ 'business.photo.previous'|trans }}</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#photos" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">{{ 'business.photo.next'|trans }}</span>
+                        </button>
+                    {% endif %}
+                </div>
             {% endif %}
-            <p class="business-text">{{ business.description(locale) }}</p>
+            <p class="business-text">{{ business.description }}</p>
         </div>
         <div class="col-lg-5">
             <dl class="card tropical-card card-body mb-0">

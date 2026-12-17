@@ -5,10 +5,14 @@ declare(strict_types=1);
 namespace App\Service;
 
 use App\Entity\Business;
+use App\Entity\BusinessPhoto;
+use Doctrine\Bundle\DoctrineBundle\Attribute\AsEntityListener;
+use Doctrine\ORM\Events;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
+#[AsEntityListener(event: Events::postRemove, method: 'deleteFile', entity: BusinessPhoto::class)]
 final readonly class BusinessPhotoStorage
 {
     public function __construct(
@@ -19,23 +23,19 @@ final readonly class BusinessPhotoStorage
     }
 
     /**
-     * Stores the photo under a random name and deletes the previous photo.
+     * Stores the photo under a random name, after the other photos of the business.
      */
-    public function replace(Business $business, UploadedFile $file): void
+    public function add(Business $business, UploadedFile $file): void
     {
         // The extension comes from the content of the file, not from the name the client sent.
         $name = \bin2hex(\random_bytes(16)).'.'.$file->guessExtension();
         $file->move($this->directory, $name);
 
-        $this->remove($business);
-        $business->photo = $name;
+        $business->addPhoto($name);
     }
 
-    public function remove(Business $business): void
+    public function deleteFile(BusinessPhoto $photo): void
     {
-        if (null !== $business->photo) {
-            $this->filesystem->remove($this->directory.'/'.$business->photo);
-            $business->photo = null;
-        }
+        $this->filesystem->remove($this->directory.'/'.$photo->fileName);
     }
 }

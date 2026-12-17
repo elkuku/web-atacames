@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace App\Form;
 
 use App\Entity\Business;
+use App\Entity\BusinessPhoto;
 use App\Enum\BusinessCategory;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\EnumType;
-use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\TelType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
@@ -17,7 +18,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\UrlType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Validator\Constraints\Image;
+use Symfony\UX\Upload\Form\UploadType;
 
 class BusinessType extends AbstractType
 {
@@ -31,30 +32,20 @@ class BusinessType extends AbstractType
                 'class' => BusinessCategory::class,
                 'placeholder' => 'business.form.choose_category',
             ])
-            ->add('descriptionEs', TextareaType::class, [
+            ->add('description', TextareaType::class, [
                 'empty_data' => '',
-                'attr' => ['rows' => 5],
-            ])
-            ->add('descriptionEn', TextareaType::class, [
-                'help' => 'business.form.help.translation',
-                'required' => false,
-                'attr' => ['rows' => 5],
-            ])
-            ->add('descriptionDe', TextareaType::class, [
-                'help' => 'business.form.help.translation',
-                'required' => false,
-                'attr' => ['rows' => 5],
+                'attr' => ['rows' => 3],
             ])
             ->add('address', TextType::class, ['required' => false])
             ->add('latitude', NumberType::class, [
                 'required' => false,
                 'scale' => 6,
-                'help' => 'business.form.help.latitude',
+                'attr' => ['placeholder' => 'business.form.placeholder.latitude'],
             ])
             ->add('longitude', NumberType::class, [
                 'required' => false,
                 'scale' => 6,
-                'help' => 'business.form.help.longitude',
+                'attr' => ['placeholder' => 'business.form.placeholder.longitude'],
             ])
             ->add('phone', TelType::class, ['required' => false])
             ->add('whatsapp', TelType::class, [
@@ -67,30 +58,30 @@ class BusinessType extends AbstractType
             ])
             ->add('openingHours', TextareaType::class, [
                 'required' => false,
-                'attr' => ['rows' => 3],
+                'attr' => ['rows' => 2],
             ])
-            ->add('photoFile', FileType::class, [
+            ->add('photos', CollectionType::class, [
+                'mapped' => false,
+                'entry_type' => BusinessPhotoType::class,
+                'data' => $this->getPhotosById($options['data'] ?? null),
+            ])
+            // The limits for size and type are in config/packages/ux_upload.yaml.
+            ->add('photoFiles', UploadType::class, [
                 'mapped' => false,
                 'required' => false,
-                'help' => 'business.form.help.photo',
-                'attr' => ['accept' => 'image/jpeg,image/png,image/webp'],
-                'constraints' => [
-                    new Image(maxSize: '2M', mimeTypes: ['image/jpeg', 'image/png', 'image/webp']),
-                ],
+                'multiple' => true,
+                'max_files' => 20,
+                'layout' => 'dropzone',
+                'show_preview' => true,
+                'help_text' => '',
+                'help' => 'business.form.help.photos',
+            ])
+            ->add('published', CheckboxType::class, [
+                'required' => false,
+                'help' => 'business.form.help.published',
+                'label_attr' => ['class' => 'checkbox-switch'],
             ])
         ;
-
-        if ($options['has_photo']) {
-            $builder->add('removePhoto', CheckboxType::class, [
-                'mapped' => false,
-                'required' => false,
-            ]);
-        }
-
-        $builder->add('published', CheckboxType::class, [
-            'required' => false,
-            'help' => 'business.form.help.published',
-        ]);
     }
 
     #[\Override]
@@ -98,9 +89,26 @@ class BusinessType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => Business::class,
-            'has_photo' => false,
             'label_format' => 'business.form.%name%',
         ]);
-        $resolver->setAllowedTypes('has_photo', 'bool');
+    }
+
+    /**
+     * The IDs become the names of the fields. With a list index, a photo deleted in another tab
+     * would shift the fields, and the form would change the wrong photo.
+     *
+     * @return array<int, BusinessPhoto>
+     */
+    private function getPhotosById(mixed $business): array
+    {
+        $photos = [];
+
+        if ($business instanceof Business) {
+            foreach ($business->photos as $photo) {
+                $photos[(int) $photo->id] = $photo;
+            }
+        }
+
+        return $photos;
     }
 }

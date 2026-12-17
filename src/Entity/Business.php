@@ -6,11 +6,15 @@ namespace App\Entity;
 
 use App\Enum\BusinessCategory;
 use App\Repository\BusinessRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping\Column;
 use Doctrine\ORM\Mapping\Entity;
 use Doctrine\ORM\Mapping\GeneratedValue;
 use Doctrine\ORM\Mapping\Id;
+use Doctrine\ORM\Mapping\OneToMany;
+use Doctrine\ORM\Mapping\OrderBy;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[Entity(repositoryClass: BusinessRepository::class)]
@@ -41,15 +45,7 @@ class Business
     #[Column(type: Types::TEXT)]
     #[Assert\NotBlank]
     #[Assert\Length(max: 5000)]
-    public string $descriptionEs = '';
-
-    #[Column(type: Types::TEXT, nullable: true)]
-    #[Assert\Length(max: 5000)]
-    public ?string $descriptionEn = null;
-
-    #[Column(type: Types::TEXT, nullable: true)]
-    #[Assert\Length(max: 5000)]
-    public ?string $descriptionDe = null;
+    public string $description = '';
 
     #[Column(nullable: true)]
     #[Assert\Length(max: 255)]
@@ -84,24 +80,45 @@ class Business
     public ?string $openingHours = null;
 
     /**
-     * The file name in the directory "app.business_photo_dir".
+     * @var Collection<int, BusinessPhoto>
      */
-    #[Column(nullable: true)]
-    public ?string $photo = null;
+    #[OneToMany(targetEntity: BusinessPhoto::class, mappedBy: 'business', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[OrderBy(['position' => \SortDirection::Ascending, 'id' => \SortDirection::Ascending])]
+    public private(set) Collection $photos;
 
     #[Column]
     public bool $published = false;
 
-    /**
-     * Returns the Spanish description if there is no translation.
-     */
-    public function getDescription(string $locale): string
+    public function __construct()
     {
-        return match ($locale) {
-            'en' => $this->descriptionEn,
-            'de' => $this->descriptionDe,
-            default => null,
-        } ?? $this->descriptionEs;
+        $this->photos = new ArrayCollection();
+    }
+
+    /**
+     * Adds a photo after the existing ones.
+     */
+    public function addPhoto(string $fileName): void
+    {
+        $position = 0;
+
+        foreach ($this->photos as $photo) {
+            $position = \max($position, $photo->position + 1);
+        }
+
+        $this->photos->add(new BusinessPhoto($this, $fileName, $position));
+    }
+
+    public function removePhoto(BusinessPhoto $photo): void
+    {
+        $this->photos->removeElement($photo);
+    }
+
+    /**
+     * The photo that represents the business in the directory.
+     */
+    public function getCover(): ?BusinessPhoto
+    {
+        return $this->photos->first() ?: null;
     }
 
     /**

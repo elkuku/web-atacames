@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../schema.json
+ux_upload:
+    max_size: 2M
+    allowed_types: [image/jpeg, image/png, image/webp]
+    # Larger files are sent in parts of this size: it must stay below "upload_max_filesize" of PHP (2M by default).
+    chunk_size: 1M
+
+when@test:
+    ux_upload:
+        temp_dir: '%kernel.project_dir%/var/test-uploads/tmp'
+        local_storage:
+            directory: '%kernel.project_dir%/var/test-uploads'

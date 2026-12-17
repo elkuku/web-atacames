@@ -1,4 +1,75 @@
-{{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button class="btn btn-outline-success">{{ 'business.editor.save'|trans }}</button>
+{{ form_start(form, {attr: {class: 'business-form', 'data-controller': 'shrink'}}) }}
+    {{ form_errors(form) }}
+
+    <section class="card card-body mb-3">
+        <div class="row g-3">
+            {{ form_row(form.name, {row_attr: {class: 'col-md-6'}}) }}
+            {{ form_row(form.category, {row_attr: {class: 'col-md-3'}}) }}
+            {{ form_row(form.published, {row_attr: {class: 'col-md-3 business-form-switch'}}) }}
+
+            {{ form_row(form.description, {row_attr: {class: 'col-12'}}) }}
+        </div>
+    </section>
+
+    <section class="card card-body mb-3" data-controller="location">
+        <div class="row g-3">
+            <div class="col-lg-7">
+                <div class="row g-3">
+                    {{ form_row(form.phone, {row_attr: {class: 'col-md-4'}}) }}
+                    {{ form_row(form.whatsapp, {row_attr: {class: 'col-md-4'}}) }}
+                    {{ form_row(form.website, {row_attr: {class: 'col-md-4'}}) }}
+                    {{ form_row(form.openingHours, {row_attr: {class: 'col-12'}}) }}
+                    {{ form_row(form.address, {row_attr: {class: 'col-md-6'}}) }}
+                    {{ form_row(form.latitude, {row_attr: {class: 'col-6 col-md-3'}, attr: {'data-location-target': 'latitude', 'data-action': 'change->location#read'}}) }}
+                    {{ form_row(form.longitude, {row_attr: {class: 'col-6 col-md-3'}, attr: {'data-location-target': 'longitude', 'data-action': 'change->location#read'}}) }}
+                </div>
+            </div>
+            <div class="col-lg-5 d-flex flex-column">
+                {# Centered on Atacames; the controller moves it to the location of the business. #}
+                {{ ux_map(
+                    center: {lat: 0.8689, lng: -79.8464},
+                    zoom: 14,
+                    attributes: {class: 'business-form-map', 'data-action': 'ux:map:connect->location#connectMap'},
+                ) }}
+                <div class="form-text">{{ 'business.form.help.map'|trans }}</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="card card-body mb-3">
+        <h2 class="h6">{{ 'business.form.photos'|trans }}</h2>
+        {{ form_errors(form.photos) }}
+        {% if form.photos|length %}
+            <ul class="photo-grid list-unstyled" data-controller="photos">
+                {% for photo in form.photos %}
+                    <li class="photo-item" data-photos-target="item">
+                        <a href="{{ asset('uploads/businesses/' ~ photo.vars.data.fileName) }}" target="_blank">
+                            <img src="{{ asset('uploads/businesses/' ~ photo.vars.data.fileName) }}" loading="lazy"
+                                 alt="{{ 'business.photo.alt'|trans({'%name%': form.vars.data.name, '%number%': loop.index, '%count%': loop.length}) }}">
+                        </a>
+                        <span class="photo-cover badge text-bg-primary">{{ 'business.form.photo.cover'|trans }}</span>
+                        <div class="photo-actions btn-group btn-group-sm">
+                            {% for action, icon in {earlier: 'bi-chevron-left', cover: 'bi-star', later: 'bi-chevron-right'} %}
+                                {% set label = ('business.form.photo.' ~ (action == 'cover' ? 'make_cover' : action))|trans %}
+                                <button type="button" class="btn btn-outline-secondary" data-action="photos#{{ action }}"
+                                        title="{{ label }}" aria-label="{{ label }}"><i class="{{ icon }}" aria-hidden="true"></i></button>
+                            {% endfor %}
+                        </div>
+                        {{ form_row(photo.remove, {row_attr: {class: 'photo-remove'}}) }}
+                        {{ form_widget(photo.position, {type: 'hidden', attr: {'data-photos-target': 'position'}}) }}
+                        {{ form_errors(photo.position) }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            {% do form.photos.setRendered %}
+            <p class="small text-body-secondary mb-2">{{ 'business.form.photo.none'|trans }}</p>
+        {% endif %}
+        {{ form_row(form.photoFiles, {row_attr: {'data-action': 'change->shrink#receive:capture drop->shrink#receive:capture paste->shrink#receive:capture'}}) }}
+    </section>
+
+    <div class="business-form-bar">
+        <button class="btn btn-success" data-shrink-target="submit">{{ 'business.editor.save'|trans }}</button>
+        <a class="btn btn-outline-secondary" href="{{ path('app_business_index') }}">{{ 'business.editor.back'|trans }}</a>
+    </div>
 {{ form_end(form) }}

@@ -27,7 +27,11 @@ return [
     '@hotwired/stimulus' => ['version' => '3.2.2'],
     '@popperjs/core' => ['version' => '2.11.8'],
     '@symfony/stimulus-bundle' => ['path' => '@symfony/stimulus-bundle/loader.js'],
+    '@symfony/ux-leaflet-map' => ['path' => './vendor/symfony/ux-leaflet-map/assets/dist/map_controller.js'],
+    '@symfony/ux-upload' => ['path' => './vendor/symfony/ux-upload/assets/dist/upload_controller.js'],
     'app' => ['path' => './assets/app.js', 'entrypoint' => true],
     'bootstrap' => ['version' => '5.3.9'],
     'bootstrap/dist/css/bootstrap.min.css' => ['version' => '5.3.9', 'type' => 'css'],
+    'leaflet' => ['version' => '1.9.4'],
+    'leaflet/dist/leaflet.min.css' => ['version' => '1.9.4', 'type' => 'css'],
 ];

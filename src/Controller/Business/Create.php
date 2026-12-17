@@ -45,9 +45,10 @@ final class Create extends BaseController
             $slug = $slugger->slug($business->name)->lower()->toString() ?: 'business';
             $business->slug = $businessRepository->getAvailableSlug($slug);
 
-            $photo = $form->get('photoFile')->getData();
-            if ($photo instanceof UploadedFile) {
-                $photoStorage->replace($business, $photo);
+            /** @var UploadedFile[] $files */
+            $files = $form->get('photoFiles')->getData();
+            foreach ($files as $file) {
+                $photoStorage->add($business, $file);
             }
 
             $entityManager->persist($business);

@@ -22,8 +22,8 @@
         {% for business in businesses %}
             <div class="col-md-6 col-lg-4">
                 <article class="card tropical-card business-card h-100">
-                    {% if business.photo %}
-                        <img src="{{ asset('uploads/businesses/' ~ business.photo) }}" alt="" loading="lazy"
+                    {% if business.cover %}
+                        <img src="{{ asset('uploads/businesses/' ~ business.cover.fileName) }}" alt="" loading="lazy"
                              class="card-img-top business-card-photo">
                     {% endif %}
                     <div class="card-body">
@@ -34,7 +34,7 @@
                             <a class="stretched-link text-reset text-decoration-none"
                                href="{{ path('app_business_show', {_locale: locale, slug: business.slug}) }}">{{ business.name }}</a>
                         </h2>
-                        <p class="card-text business-card-text">{{ business.description(locale) }}</p>
+                        <p class="card-text business-card-text">{{ business.description }}</p>
                     </div>
                 </article>
             </div>

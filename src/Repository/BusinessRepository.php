@@ -24,13 +24,25 @@ class BusinessRepository extends ServiceEntityRepository
      */
     public function findPublished(?BusinessCategory $category = null): array
     {
-        $criteria = ['published' => true];
+        $queryBuilder = $this->createQueryBuilder('b')
+            // The directory shows the cover of each business.
+            ->leftJoin('b.photos', 'p')
+            ->addSelect('p')
+            ->where('b.published = true')
+            ->orderBy('b.name')
+            ->addOrderBy('p.position')
+            ->addOrderBy('p.id');
 
         if ($category instanceof BusinessCategory) {
-            $criteria['category'] = $category;
+            $queryBuilder
+                ->andWhere('b.category = :category')
+                ->setParameter('category', $category);
         }
 
-        return $this->findBy($criteria, ['name' => 'ASC']);
+        /** @var Business[] $businesses */
+        $businesses = $queryBuilder->getQuery()->getResult();
+
+        return $businesses;
     }
 
     /**

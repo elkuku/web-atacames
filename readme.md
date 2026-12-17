@@ -43,6 +43,23 @@ WEBCAM_IMAGE_URL=https://example.com/webcam/current.jpg
 "Editor" (or "Administrator") maintain them at `/{locale}/editor/businesses`. An administrator gives a user this role at
 `/user`, or with `symfony console user-admin`.
 
+A business can have several photos. Editors add, sort and remove them in the form of the business. The first photo is
+the cover in the directory. The browser shrinks photos larger than
+1600 pixels and uploads them in the background, before the form is saved. `config/packages/ux_upload.yaml` sets the
+limits.
+
+The form uses [UX Upload](https://symfony.com/bundles/ux-upload/current/index.html) for the photos, which is still
+experimental: read its changelog before an update. Uploaded photos stay in `var/uploads` until a cron job deletes the
+expired ones. Set it up on the server:
+
+```
+*/15 * * * * cd /path/to/app && php bin/console ux:upload:cleanup --age=24h
+```
+
+The form uses
+[UX Map](https://symfony.com/bundles/ux-map/current/index.html) with Leaflet to pick the location. The map tiles come
+from OpenStreetMap, without an API key.
+
 The photos are stored in `public/uploads/businesses`, which is not in Git. Include the folder in the backups
 of the server, and keep it between deploys (see [Deployment](#deployment)).
 

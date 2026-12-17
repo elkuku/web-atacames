@@ -221,6 +221,18 @@
             "src/Kernel.php"
         ]
     },
+    "symfony/lock": {
+        "version": "8.2",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "8.2",
+            "ref": "472277fb1c5d4445a9f474a9c2dd66c9b59a3167"
+        },
+        "files": [
+            "config/packages/lock.yaml"
+        ]
+    },
     "symfony/mailer": {
         "version": "8.2",
         "recipe": {
@@ -390,6 +402,27 @@
             "config/packages/ux_icons.yaml"
         ]
     },
+    "symfony/ux-leaflet-map": {
+        "version": "3.9",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "2.19",
+            "ref": "d376949f6444ac2fb753ec20a07a799a98ce209e"
+        }
+    },
+    "symfony/ux-map": {
+        "version": "3.9",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "3.7",
+            "ref": "808d351c9b61c0f058341caacb0d36fc9c632972"
+        },
+        "files": [
+            "config/packages/ux_map.yaml"
+        ]
+    },
     "symfony/ux-twig-component": {
         "version": "3.8",
         "recipe": {
@@ -401,6 +434,9 @@
         "files": [
             "config/packages/twig_component.yaml"
         ]
+    },
+    "symfony/ux-upload": {
+        "version": "v3.9.1"
     },
     "symfony/validator": {
         "version": "8.2",

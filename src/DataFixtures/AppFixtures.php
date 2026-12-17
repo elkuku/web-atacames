@@ -37,9 +37,7 @@ class AppFixtures extends Fixture
         $restaurant->name = 'Restaurante de Ejemplo';
         $restaurant->slug = 'restaurante-de-ejemplo';
         $restaurant->category = BusinessCategory::RESTAURANT;
-        $restaurant->descriptionEs = 'Un restaurante inventado para el desarrollo.';
-        $restaurant->descriptionEn = 'A made-up restaurant for development.';
-        $restaurant->descriptionDe = 'Ein erfundenes Restaurant für die Entwicklung.';
+        $restaurant->description = 'Un restaurante inventado para el desarrollo.';
         $restaurant->address = 'Malecón, Atacames';
         $restaurant->latitude = 0.8689;
         $restaurant->longitude = -79.8464;
@@ -55,7 +53,7 @@ class AppFixtures extends Fixture
         $hotel->name = 'Hotel de Ejemplo';
         $hotel->slug = 'hotel-de-ejemplo';
         $hotel->category = BusinessCategory::HOTEL;
-        $hotel->descriptionEs = 'Un hotel inventado, solo en español.';
+        $hotel->description = 'Un hotel inventado.';
         $hotel->published = true;
 
         $manager->persist($hotel);
@@ -64,7 +62,7 @@ class AppFixtures extends Fixture
         $draft->name = 'Borrador de Ejemplo';
         $draft->slug = 'borrador-de-ejemplo';
         $draft->category = BusinessCategory::SHOP;
-        $draft->descriptionEs = 'Una tienda inventada que no está publicada.';
+        $draft->description = 'Una tienda inventada que no está publicada.';
 
         $manager->persist($draft);
 

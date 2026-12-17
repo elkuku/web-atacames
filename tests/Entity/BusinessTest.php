@@ -9,17 +9,6 @@ use PHPUnit\Framework\TestCase;
 
 class BusinessTest extends TestCase
 {
-    public function testDescriptionFallsBackToSpanish(): void
-    {
-        $business = new Business();
-        $business->descriptionEs = 'Hola';
-        $business->descriptionDe = 'Hallo';
-
-        self::assertSame('Hallo', $business->getDescription('de'));
-        self::assertSame('Hola', $business->getDescription('en'));
-        self::assertSame('Hola', $business->getDescription('es'));
-    }
-
     public function testWhatsappUrlContainsOnlyDigits(): void
     {
         $business = new Business();

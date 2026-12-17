@@ -59,6 +59,10 @@ business:
     website: Website
     hours: Öffnungszeiten
     unpublished: Dieser Betrieb ist nicht veröffentlicht. Nur Redakteure sehen diese Seite.
+    photo:
+        alt: '%name%, Foto %number% von %count%'
+        previous: Vorheriges Foto
+        next: Nächstes Foto
     category:
         restaurant: Restaurants
         bar: Bars
@@ -89,9 +93,7 @@ business:
         name: Name
         category: Kategorie
         choose_category: Kategorie auswählen
-        descriptionEs: Beschreibung (Spanisch)
-        descriptionEn: Beschreibung (Englisch)
-        descriptionDe: Beschreibung (Deutsch)
+        description: Beschreibung (Spanisch)
         address: Adresse
         latitude: Breitengrad
         longitude: Längengrad
@@ -99,15 +101,24 @@ business:
         whatsapp: WhatsApp
         website: Website
         openingHours: Öffnungszeiten
-        photoFile: Foto
-        removePhoto: Foto entfernen
+        photos: Fotos
+        photoFiles: Fotos hinzufügen
+        photo:
+            position: Position
+            remove: Entfernen
+            cover: Titelbild
+            make_cover: Als Titelbild verwenden
+            earlier: Nach vorne verschieben
+            later: Nach hinten verschieben
+            none: Noch keine Fotos.
         published: Veröffentlicht
+        placeholder:
+            latitude: '0.8689'
+            longitude: '-79.8464'
         help:
-            translation: Wenn das Feld leer ist, wird der spanische Text angezeigt.
-            latitude: Für den Link zur Karte, zum Beispiel 0.8689.
-            longitude: Für den Link zur Karte, zum Beispiel -79.8464.
+            map: Klicke auf die Karte oder ziehe die Markierung, um den Standort festzulegen.
             whatsapp: Mit Landesvorwahl, zum Beispiel +593 99 123 4567.
-            photo: JPEG, PNG oder WebP, höchstens 2 MB.
+            photos: JPEG, PNG oder WebP. Bis zu 20 auf einmal. Große Fotos werden auf 1600 Pixel verkleinert.
             published: Nur veröffentlichte Betriebe sind für Besucher sichtbar.
 
 login:

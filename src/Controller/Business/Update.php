@@ -6,6 +6,7 @@ namespace App\Controller\Business;
 
 use App\Controller\BaseController;
 use App\Entity\Business;
+use App\Entity\BusinessPhoto;
 use App\Enum\UserRole;
 use App\Form\BusinessType;
 use App\Service\BusinessPhotoStorage;
@@ -33,17 +34,21 @@ final class Update extends BaseController
         BusinessPhotoStorage $photoStorage,
         TranslatorInterface $translator,
     ): Response {
-        $form = $this->createForm(BusinessType::class, $business, [
-            'has_photo' => null !== $business->photo,
-        ]);
+        $form = $this->createForm(BusinessType::class, $business);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $photo = $form->get('photoFile')->getData();
-            if ($photo instanceof UploadedFile) {
-                $photoStorage->replace($business, $photo);
-            } elseif ($form->has('removePhoto') && true === $form->get('removePhoto')->getData()) {
-                $photoStorage->remove($business);
+            foreach ($form->get('photos') as $photoForm) {
+                $photo = $photoForm->getData();
+                if ($photo instanceof BusinessPhoto && true === $photoForm->get('remove')->getData()) {
+                    $business->removePhoto($photo);
+                }
+            }
+
+            /** @var UploadedFile[] $files */
+            $files = $form->get('photoFiles')->getData();
+            foreach ($files as $file) {
+                $photoStorage->add($business, $file);
             }
 
             $entityManager->flush();
