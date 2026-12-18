@@ -57,6 +57,7 @@ business:
     empty: No se encontraron negocios.
     details: Detalles
     back: Todos los negocios
+    breadcrumb: Ruta de navegación
     address: Dirección
     map: Ver en el mapa
     phone: Teléfono

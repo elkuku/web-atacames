@@ -4,24 +4,28 @@
 
 {% block body %}
     {% set locale = app.request.locale %}
+    <div class="d-flex align-items-center justify-content-between gap-2 mt-4 mb-3">
+        <nav aria-label="{{ 'business.breadcrumb'|trans }}">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{{ path('app_business_directory', {_locale: locale}) }}">{{ 'business.back'|trans }}</a></li>
+                <li class="breadcrumb-item"><a href="{{ path('app_business_directory', {_locale: locale, category: business.category.value}) }}">
+                    <i class="{{ business.category.icon }}" aria-hidden="true"></i> {{ business.category|trans }}</a></li>
+            </ol>
+        </nav>
+        {% if is_granted('ROLE_EDITOR') %}
+            <a class="btn btn-sm btn-outline-primary text-nowrap" href="{{ path('app_business_edit', {id: business.id}) }}">
+                <i class="bi-pencil" aria-hidden="true"></i> {{ 'business.editor.edit'|trans }}</a>
+        {% endif %}
+    </div>
+
     {{ include('business/_delivery_ad.html.twig') }}
 
-    <p class="mt-3">
-        <a href="{{ path('app_business_directory', {_locale: locale}) }}"><i class="bi-arrow-left" aria-hidden="true"></i> {{ 'business.back'|trans }}</a>
-    </p>
-
     {% if not business.published %}
-        <div class="alert alert-warning">{{ 'business.unpublished'|trans }}</div>
+        <div class="alert alert-warning mt-3">{{ 'business.unpublished'|trans }}</div>
     {% endif %}
 
-    <h1 class="section-title">{{ business.name }}</h1>
-    <p class="text-body-secondary">
-        <a class="text-reset" href="{{ path('app_business_directory', {_locale: locale, category: business.category.value}) }}">
-            <i class="{{ business.category.icon }}" aria-hidden="true"></i> {{ business.category|trans }}</a>
-        {% if is_granted('ROLE_EDITOR') %}
-            · <a href="{{ path('app_business_edit', {id: business.id}) }}">{{ 'business.editor.edit'|trans }}</a>
-        {% endif %}
-    </p>
+    <h1 class="section-title mt-4">{{ business.name }}</h1>
+    <p class="business-text mb-4">{{ business.description }}</p>
 
     <div class="row g-4 mb-5">
         <div class="col-lg-7">
@@ -49,7 +53,6 @@
                     {% endif %}
                 </div>
             {% endif %}
-            <p class="business-text">{{ business.description }}</p>
         </div>
         <div class="col-lg-5">
             <dl class="card tropical-card card-body mb-0">
