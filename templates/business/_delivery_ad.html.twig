@@ -1,0 +1,12 @@
+{# Ad of the delivery service Cham@ Express (Moto Eylin on WhatsApp). The order message is in Spanish for the driver. #}
+{% set order = 'delivery.order'|trans({'%name%': business.name}, 'messages', 'es') %}
+<aside class="delivery-ad card card-body mt-4" aria-label="Cham@ Express">
+    <img class="delivery-ad-logo" src="{{ asset('images/chama-express.jpg') }}" width="72" height="72" alt="Cham@ Express">
+    <div class="delivery-ad-text">
+        <strong>Cham@ Express</strong>
+        <div>{{ 'delivery.text'|trans }}</div>
+    </div>
+    <a class="btn btn-success" href="https://wa.me/593979828503?text={{ order|url_encode }}" target="_blank" rel="noopener sponsored">
+        <i class="bi-whatsapp" aria-hidden="true"></i> {{ 'delivery.order_button'|trans }}
+    </a>
+</aside>

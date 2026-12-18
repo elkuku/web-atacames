@@ -43,6 +43,10 @@ cards:
         title: Nearby
         text: The quieter beaches of Súa, Same and Tonsupa are a short ride away. Esmeraldas has the closest airport, and buses from Quito take about six to seven hours.
 
+delivery:
+    text: Delivery by motorbike in Atacames, Tonsupa, Súa, Same and Tonchigüe.
+    order_button: Order on WhatsApp
+
 business:
     title: Businesses
     intro: Restaurants, hotels, tours, shops and services in Atacames.
@@ -111,10 +115,9 @@ business:
             earlier: Move forward
             later: Move back
             none: No photos yet.
+            close: Close
         published: Published
-        placeholder:
-            latitude: '0.8689'
-            longitude: '-79.8464'
+        remove_location: Remove location
         help:
             map: Click the map or drag the marker to set the location.
             whatsapp: With the country code, for example +593 99 123 4567.

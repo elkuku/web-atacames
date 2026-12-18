@@ -19,9 +19,7 @@
                     {{ form_row(form.whatsapp, {row_attr: {class: 'col-md-4'}}) }}
                     {{ form_row(form.website, {row_attr: {class: 'col-md-4'}}) }}
                     {{ form_row(form.openingHours, {row_attr: {class: 'col-12'}}) }}
-                    {{ form_row(form.address, {row_attr: {class: 'col-md-6'}}) }}
-                    {{ form_row(form.latitude, {row_attr: {class: 'col-6 col-md-3'}, attr: {'data-location-target': 'latitude', 'data-action': 'change->location#read'}}) }}
-                    {{ form_row(form.longitude, {row_attr: {class: 'col-6 col-md-3'}, attr: {'data-location-target': 'longitude', 'data-action': 'change->location#read'}}) }}
+                    {{ form_row(form.address, {row_attr: {class: 'col-12'}}) }}
                 </div>
             </div>
             <div class="col-lg-5 d-flex flex-column">
@@ -31,19 +29,26 @@
                     zoom: 14,
                     attributes: {class: 'business-form-map', 'data-action': 'ux:map:connect->location#connectMap'},
                 ) }}
-                <div class="form-text">{{ 'business.form.help.map'|trans }}</div>
+                {{ form_widget(form.latitude, {type: 'hidden', attr: {'data-location-target': 'latitude'}}) }}
+                {{ form_widget(form.longitude, {type: 'hidden', attr: {'data-location-target': 'longitude'}}) }}
+                {{ form_errors(form.latitude) }}
+                {{ form_errors(form.longitude) }}
+                <div class="form-text d-flex justify-content-between gap-2">
+                    {{ 'business.form.help.map'|trans }}
+                    <button type="button" class="btn btn-link btn-sm p-0 text-nowrap" data-location-target="remove" {{ form.latitude.vars.value is empty ? 'hidden' }} data-action="location#remove">{{ 'business.form.remove_location'|trans }}</button>
+                </div>
             </div>
         </div>
     </section>
 
-    <section class="card card-body mb-3">
+    <section class="card card-body mb-3" data-controller="lightbox">
         <h2 class="h6">{{ 'business.form.photos'|trans }}</h2>
         {{ form_errors(form.photos) }}
         {% if form.photos|length %}
             <ul class="photo-grid list-unstyled" data-controller="photos">
                 {% for photo in form.photos %}
                     <li class="photo-item" data-photos-target="item">
-                        <a href="{{ asset('uploads/businesses/' ~ photo.vars.data.fileName) }}" target="_blank">
+                        <a href="{{ asset('uploads/businesses/' ~ photo.vars.data.fileName) }}" target="_blank" data-action="lightbox#open">
                             <img src="{{ asset('uploads/businesses/' ~ photo.vars.data.fileName) }}" loading="lazy"
                                  alt="{{ 'business.photo.alt'|trans({'%name%': form.vars.data.name, '%number%': loop.index, '%count%': loop.length}) }}">
                         </a>
@@ -65,6 +70,24 @@
             {% do form.photos.setRendered %}
             <p class="small text-body-secondary mb-2">{{ 'business.form.photo.none'|trans }}</p>
         {% endif %}
+        <div class="modal fade" tabindex="-1" aria-labelledby="photo-modal-title" aria-hidden="true" data-lightbox-target="modal"
+             data-action="keydown.left->lightbox#previous keydown.right->lightbox#next">
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header py-2">
+                        <h2 class="modal-title h6" id="photo-modal-title" data-lightbox-target="title"></h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ 'business.form.photo.close'|trans }}"></button>
+                    </div>
+                    <div class="modal-body text-center p-2 position-relative">
+                        <img class="photo-modal-image" alt="" data-lightbox-target="image">
+                        {% for action, icon in {previous: 'bi-chevron-left', next: 'bi-chevron-right'} %}
+                            <button type="button" class="photo-modal-{{ action }} btn btn-dark rounded-circle" data-action="lightbox#{{ action }}" data-lightbox-target="navigation"
+                                    title="{{ ('business.photo.' ~ action)|trans }}" aria-label="{{ ('business.photo.' ~ action)|trans }}"><i class="{{ icon }}" aria-hidden="true"></i></button>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
         {{ form_row(form.photoFiles, {row_attr: {'data-action': 'change->shrink#receive:capture drop->shrink#receive:capture paste->shrink#receive:capture'}}) }}
     </section>
 

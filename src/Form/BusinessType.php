@@ -40,12 +40,10 @@ class BusinessType extends AbstractType
             ->add('latitude', NumberType::class, [
                 'required' => false,
                 'scale' => 6,
-                'attr' => ['placeholder' => 'business.form.placeholder.latitude'],
             ])
             ->add('longitude', NumberType::class, [
                 'required' => false,
                 'scale' => 6,
-                'attr' => ['placeholder' => 'business.form.placeholder.longitude'],
             ])
             ->add('phone', TelType::class, ['required' => false])
             ->add('whatsapp', TelType::class, [

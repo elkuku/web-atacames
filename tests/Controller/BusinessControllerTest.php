@@ -224,6 +224,31 @@ class BusinessControllerTest extends WebTestCase
         self::assertSelectorNotExists(\sprintf('img[src$="%s"]', $other));
     }
 
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function deliveryAdProvider(): iterable
+    {
+        yield 'English' => ['en', 'Order on WhatsApp'];
+        yield 'German' => ['de', 'Auf WhatsApp bestellen'];
+        yield 'Spanish' => ['es', 'Pedir por WhatsApp'];
+    }
+
+    #[DataProvider('deliveryAdProvider')]
+    public function testBusinessPageShowsTheDeliveryAd(string $locale, string $button): void
+    {
+        $this->createBusiness(['business[published]' => '1']);
+
+        $this->client->request('GET', \sprintf('/%s/business/test', $locale));
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('.delivery-ad .btn', $button);
+        self::assertSelectorTextNotContains('.delivery-ad', 'delivery.');
+        // The message to the driver is always Spanish and names the business.
+        $link = $this->client->getCrawler()->filter('.delivery-ad a')->attr('href');
+        self::assertSame('https://wa.me/593979828503?text=Hola%2C%20quiero%20hacer%20un%20pedido%20de%20Test.', $link);
+    }
+
     public function testSameNameGetsAnotherSlug(): void
     {
         $this->createBusiness();

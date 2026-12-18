@@ -4,7 +4,9 @@
 
 {% block body %}
     {% set locale = app.request.locale %}
-    <p class="mt-4">
+    {{ include('business/_delivery_ad.html.twig') }}
+
+    <p class="mt-3">
         <a href="{{ path('app_business_directory', {_locale: locale}) }}"><i class="bi-arrow-left" aria-hidden="true"></i> {{ 'business.back'|trans }}</a>
     </p>
 

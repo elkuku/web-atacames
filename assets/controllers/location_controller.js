@@ -1,11 +1,11 @@
 import { Controller } from '@hotwired/stimulus';
 
 /*
- * Connects the coordinate fields of the business form with a map.
- * A click on the map or a drag of the marker fills the fields, and typing in the fields moves the marker.
+ * Connects the hidden coordinate fields of the business form with a map.
+ * A click on the map or a drag of the marker fills the fields.
  */
 export default class extends Controller {
-    static targets = ['latitude', 'longitude'];
+    static targets = ['latitude', 'longitude', 'remove'];
 
     connectMap({ detail: { map, L } }) {
         this.map = map;
@@ -19,14 +19,21 @@ export default class extends Controller {
         const longitude = this.parse(this.longitudeTarget, 180);
 
         if (latitude === null || longitude === null) {
-            this.marker?.remove();
-            this.marker = null;
+            this.removeTarget.hidden = true;
 
             return;
         }
 
         this.placeMarker([latitude, longitude]);
         this.map.panTo([latitude, longitude]);
+    }
+
+    remove() {
+        this.latitudeTarget.value = '';
+        this.longitudeTarget.value = '';
+        this.marker?.remove();
+        this.marker = null;
+        this.removeTarget.hidden = true;
     }
 
     write(position) {
@@ -45,6 +52,7 @@ export default class extends Controller {
         }
 
         this.marker = this.L.marker(position, { draggable: true }).addTo(this.map);
+        this.removeTarget.hidden = false;
         this.marker.on('dragend', () => this.write(this.marker.getLatLng()));
     }
 
