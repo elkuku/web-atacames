@@ -88,6 +88,10 @@ class LunchMenuControllerTest extends WebTestCase
         $this->client->request('GET', '/es');
 
         self::assertSelectorNotExists('a[href="/es/almuerzos"]');
+        // Without menus, the page has only the ad at the top.
+        $this->client->request('GET', '/es/almuerzos');
+        self::assertSelectorCount(1, '.delivery-ad');
+        $this->client->request('GET', '/es');
         self::assertSelectorCount(1, '.beach-buttons a');
         // Editors still reach the admin pages.
         self::assertSelectorExists('a[href="/es/editor/almuerzos"]');
@@ -114,6 +118,9 @@ class LunchMenuControllerTest extends WebTestCase
     {
         $this->client->request('GET', '/de/almuerzos');
 
+        // Above and below the menus.
+        self::assertSelectorCount(2, '.delivery-ad');
+        self::assertSelectorExists('.lunch-gallery + div .delivery-ad');
         self::assertSelectorTextContains('.delivery-ad .btn', 'Auf WhatsApp bestellen');
         // The message to the driver is always Spanish.
         $link = $this->client->getCrawler()->filter('.delivery-ad a')->attr('href');
