@@ -45,53 +45,51 @@
                 {% endif %}
             </ul>
 
-            <ul class="navbar-nav mb-2 mb-md-0 me-md-2 language-switcher" aria-label="{{ 'nav.language'|trans }}">
-                {% for code in ['en', 'de', 'es'] %}
-                    <li class="nav-item">
-                        <a class="nav-link{{ code == locale ? ' active' }}" hreflang="{{ code }}" lang="{{ code }}"
-                           {{ code == locale ? 'aria-current="true"' }}
-                           href="{{ route_params._locale is defined
-                               ? path(route, route_params|merge({_locale: code}))
-                               : path('app_home', {_locale: code}) }}">{{ code|upper }}</a>
-                    </li>
-                {% endfor %}
-            </ul>
-
-            {% if app.user %}
-                <div class="dropdown dropstart">
-                    <button class="btn btn-tropical-icon dropdown-toggle" type="button" id="dropdownMenuButton1"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="bi-person"></i>
-                    </button>
-                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-                        <li><a class="dropdown-item" href="{{ path('app_profile') }}"><i class="bi-person"></i> {{ 'nav.profile'|trans }}</a></li>
-                        <li>
-                            <hr class="dropdown-divider">
+            {# In the collapsed menu on phones, these tools share one row below the links. #}
+            <div class="navbar-tools">
+                <ul class="navbar-nav flex-row gap-3 gap-md-0 me-auto me-md-2 language-switcher" aria-label="{{ 'nav.language'|trans }}">
+                    {% for code in ['en', 'de', 'es'] %}
+                        <li class="nav-item">
+                            <a class="nav-link{{ code == locale ? ' active' }}" hreflang="{{ code }}" lang="{{ code }}"
+                               {{ code == locale ? 'aria-current="true"' }}
+                               href="{{ route_params._locale is defined
+                                   ? path(route, route_params|merge({_locale: code}))
+                                   : path('app_home', {_locale: code}) }}">{{ code|upper }}</a>
                         </li>
-                        <li>
-                            {% set logout = logout_form() %}
-                            <form method="post" action="{{ logout.action }}">
-                                {% for name, value in logout.fields %}
-                                    <input type="hidden" name="{{ name }}" value="{{ value }}">
-                                {% endfor %}
-                                <button type="submit" class="dropdown-item" title="{{ 'nav.logout'|trans }}">
-                                    <i class="bi-box-arrow-up-right"></i> {{ 'nav.logout'|trans }}
-                                </button>
-                            </form>
+                    {% endfor %}
+                </ul>
+
+                {% if app.user %}
+                    {# A static position opens the menu downwards: a menu to the left would leave the screen on phones. #}
+                    <div class="dropdown">
+                        <button class="btn btn-tropical-icon dropdown-toggle" type="button" id="dropdownMenuButton1"
+                                data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" aria-label="{{ 'nav.profile'|trans }}">
+                            <i class="bi-person" aria-hidden="true"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
+                            <li><a class="dropdown-item" href="{{ path('app_profile') }}"><i class="bi-person" aria-hidden="true"></i> {{ 'nav.profile'|trans }}</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                {# A captured block is markup, so logout_button() keeps the icon. #}
+                                {% set logout_label %}<i class="bi-box-arrow-right" aria-hidden="true"></i> {{ 'nav.logout'|trans }}{% endset %}
+                                {{ logout_button(logout_label, attr: {class: 'dropdown-item', title: 'nav.logout'|trans}) }}
+                            </li>
+                        </ul>
+                    </div>
+                {% else %}
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" accesskey="l" href="{{ path('app_login') }}" title="{{ 'nav.login'|trans }}">
+                                <twig:ux:icon name="bi:box-arrow-in-down-right" />
+                            </a>
                         </li>
                     </ul>
-                </div>
-            {% else %}
-                <ul class="navbar-nav mb-2 mb-md-0 d-flex">
-                    <li class="nav-item">
-                        <a class="nav-link" accesskey="l" href="{{ path('app_login') }}" title="{{ 'nav.login'|trans }}">
-                            <twig:ux:icon name="bi:box-arrow-in-down-right" />
-                        </a>
-                    </li>
-                </ul>
-            {% endif %}
+                {% endif %}
 
-            {% include '_/_theme_selector.html.twig' %}
+                {% include '_/_theme_selector.html.twig' %}
+            </div>
 
         </div>
     </div>

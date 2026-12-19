@@ -108,6 +108,27 @@ main > .container {
     border: 1px solid rgba(255, 255, 255, .25);
 }
 
+/* Languages, user menu and theme switcher. */
+.navbar-tools {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+/* The collapsed menu on phones: one row below the links. */
+@media (max-width: 767.98px) {
+    .navbar-tools {
+        margin: .5rem 0;
+        padding-top: .75rem;
+        border-top: 1px solid rgba(255, 255, 255, .25);
+    }
+}
+
+/* Same height for the user and the theme button. */
+.navbar-tools .btn-tropical-icon {
+    height: 2.25rem;
+}
+
 .btn-tropical-icon:hover,
 .btn-tropical-icon:focus-visible,
 .btn-tropical-icon.show {
