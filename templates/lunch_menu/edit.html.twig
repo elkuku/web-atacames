@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'lunch_menu.editor.edit_title'|trans }}{% endblock %}
+
+{% block body %}
+    <div class="d-flex align-items-center gap-2 my-3">
+        <h1 class="h3 mb-0 me-auto">{{ 'lunch_menu.editor.edit_title'|trans }}</h1>
+        <form method="post" action="{{ path('app_lunch_menu_delete', {id: menu.id}) }}" data-confirm="{{ 'lunch_menu.editor.confirm_delete'|trans }}" onsubmit="return confirm(this.dataset.confirm);">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete-lunch-menu' ~ menu.id) }}">
+            <button class="btn btn-sm btn-outline-danger">{{ 'lunch_menu.editor.delete'|trans }}</button>
+        </form>
+    </div>
+
+    {{ include('lunch_menu/_form.html.twig') }}
+{% endblock %}

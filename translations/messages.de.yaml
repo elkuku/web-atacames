@@ -3,6 +3,7 @@ nav:
     discover: Entdecken
     businesses: Betriebe
     manage_businesses: Betriebe verwalten
+    manage_lunch_menus: Almuerzos verwalten
     profile: Profil
     logout: Abmelden
     login: Anmelden
@@ -13,6 +14,7 @@ home:
     tagline: Badeort an der Pazifikküste von Esmeraldas, Ecuador
     welcome: Willkommen %name%!
     update_profile: Bitte <profile_link>vervollständige dein Profil</profile_link>!
+    shortcuts: Schnellzugriff
 
 webcam:
     title: Live-Webcam
@@ -50,7 +52,7 @@ delivery:
 business:
     title: Betriebe
     intro: Restaurants, Hotels, Touren, Geschäfte und Dienstleistungen in Atacames.
-    browse: Betriebe anzeigen
+    cta: Hotels, Touren und mehr
     all: Alle
     filter: Nach Kategorie filtern
     empty: Keine Betriebe gefunden.
@@ -124,6 +126,43 @@ business:
             whatsapp: Mit Landesvorwahl, zum Beispiel +593 99 123 4567.
             photos: JPEG, PNG oder WebP. Bis zu 20 auf einmal. Große Fotos werden auf 1600 Pixel verkleinert.
             published: Nur veröffentlichte Betriebe sind für Besucher sichtbar.
+
+lunch_menu:
+    title: Almuerzos
+    cta: Die Mittagsmenüs von heute
+    empty: Noch keine Menüs.
+    editor:
+        index: Almuerzos verwalten
+        new: Neues Menü
+        edit_title: Menü bearbeiten
+        back: Zurück zur Liste
+        show: Seite anzeigen
+        image: Menü
+        restaurant: Restaurant
+        updated_at: Zuletzt aktualisiert
+        today: 'Heute, %time%'
+        outdated: Heute nicht aktualisiert
+        status: Status
+        actions: Aktionen
+        published: Sichtbar
+        hidden: Versteckt
+        hide: Klicken zum Verstecken
+        publish: Klicken zum Anzeigen
+        edit: Bearbeiten
+        save: Speichern
+        delete: Löschen
+        confirm_delete: Möchtest du dieses Menü löschen?
+        created: Das Menü wurde angelegt.
+        updated: Das Menü wurde gespeichert.
+        deleted: Das Menü wurde gelöscht.
+    form:
+        restaurant: Restaurant
+        imageFile: Bild des Menüs
+        current_image: Aktuelles Bild
+        published: Sichtbar
+        help:
+            image: JPEG, PNG oder WebP. Ein neues Bild ersetzt das aktuelle. Große Bilder werden auf 1600 Pixel verkleinert.
+            published: Nur sichtbare Menüs erscheinen auf der Seite Almuerzos.
 
 login:
     title: Anmelden

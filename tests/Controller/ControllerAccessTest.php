@@ -60,6 +60,25 @@ class ControllerAccessTest extends ControllerBaseTest
                 'statusCodes' => ['GET' => 200],
                 'params' => ['{_locale}' => 'en', '{slug}' => 'restaurante-de-ejemplo'],
             ],
+            'app_lunch_menu_gallery' => [
+                'statusCodes' => ['GET' => 200],
+                'params' => ['{_locale}' => 'en'],
+            ],
+            'app_lunch_menu_index' => [
+                'params' => ['{_locale}' => 'en'],
+            ],
+            'app_lunch_menu_new' => [
+                'params' => ['{_locale}' => 'en'],
+            ],
+            'app_lunch_menu_edit' => [
+                'params' => ['{_locale}' => 'en'],
+            ],
+            'app_lunch_menu_toggle' => [
+                'params' => ['{_locale}' => 'en'],
+            ],
+            'app_lunch_menu_delete' => [
+                'params' => ['{_locale}' => 'en'],
+            ],
             'app_login' => [
                 'statusCodes' => ['GET' => 200],
                 'params' => ['{_locale}' => 'en'],

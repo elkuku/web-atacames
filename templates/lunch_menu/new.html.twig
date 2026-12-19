@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'lunch_menu.editor.new'|trans }}{% endblock %}
+
+{% block body %}
+    <h1 class="h3 my-3">{{ 'lunch_menu.editor.new'|trans }}</h1>
+
+    {{ include('lunch_menu/_form.html.twig') }}
+{% endblock %}

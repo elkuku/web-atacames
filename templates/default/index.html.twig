@@ -23,6 +23,22 @@
 {% endblock %}
 
 {% block body %}
+    {% set locale = app.request.locale %}
+    <nav class="beach-buttons" aria-label="{{ 'home.shortcuts'|trans }}">
+        {% if has_lunch_menus() %}
+            <a class="beach-btn beach-btn-coral" href="{{ path('app_lunch_menu_gallery', {_locale: locale}) }}">
+                <span class="beach-btn-icon" aria-hidden="true"><i class="bi-egg-fried"></i></span>
+                <span class="beach-btn-title">{{ 'lunch_menu.title'|trans }}</span>
+                <span class="beach-btn-sub">{{ 'lunch_menu.cta'|trans }}</span>
+            </a>
+        {% endif %}
+        <a class="beach-btn beach-btn-sea" href="{{ path('app_business_directory', {_locale: locale}) }}">
+            <span class="beach-btn-icon" aria-hidden="true"><i class="bi-shop"></i></span>
+            <span class="beach-btn-title">{{ 'business.title'|trans }}</span>
+            <span class="beach-btn-sub">{{ 'business.cta'|trans }}</span>
+        </a>
+    </nav>
+
     {% if app.user %}
         <div class="alert alert-success mt-4">
             <h4 class="mb-0">{{ 'home.welcome'|trans({'%name%': app.user.param('user_name') ?: app.user.userIdentifier}) }}</h4>
@@ -70,13 +86,5 @@
                 </div>
             {% endfor %}
         </div>
-    </section>
-
-    <section id="businesses" class="mb-5" aria-labelledby="businesses-title">
-        <h2 id="businesses-title" class="section-title">
-            <i class="bi-shop" aria-hidden="true"></i> {{ 'business.title'|trans }}
-        </h2>
-        <p>{{ 'business.intro'|trans }}</p>
-        <a class="btn btn-outline-primary" href="{{ path('app_business_directory', {_locale: app.request.locale}) }}">{{ 'business.browse'|trans }}</a>
     </section>
 {% endblock %}

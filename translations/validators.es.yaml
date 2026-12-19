@@ -2,3 +2,6 @@ business:
     coordinates: Ingresa la latitud y la longitud, o ninguna de las dos.
     phone: Ingresa un número de teléfono, por ejemplo +593 6 273 1234.
     whatsapp: Ingresa el número con el código del país, por ejemplo +593 99 123 4567.
+
+lunch_menu:
+    image_required: Agrega una foto del menú.

@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'lunch_menu.editor.index'|trans }}{% endblock %}
+
+{% block body %}
+    <div class="d-flex align-items-center gap-2 my-3">
+        <h1 class="h3 mb-0 me-auto">{{ 'lunch_menu.editor.index'|trans }}</h1>
+        <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_lunch_menu_gallery', {_locale: app.request.locale}) }}">{{ 'lunch_menu.editor.show'|trans }}</a>
+        <a class="btn btn-sm btn-outline-success" href="{{ path('app_lunch_menu_new') }}">{{ 'lunch_menu.editor.new'|trans }}</a>
+    </div>
+
+    <table class="table align-middle">
+        <thead>
+        <tr>
+            <th>{{ 'lunch_menu.editor.image'|trans }}</th>
+            <th>{{ 'lunch_menu.editor.restaurant'|trans }}</th>
+            <th>{{ 'lunch_menu.editor.updated_at'|trans }}</th>
+            <th>{{ 'lunch_menu.editor.status'|trans }}</th>
+            <th>{{ 'lunch_menu.editor.actions'|trans }}</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for menu in menus %}
+            <tr>
+                <td>
+                    <a href="{{ asset('uploads/almuerzos/' ~ menu.fileName) }}" target="_blank">
+                        <img class="lunch-thumb" src="{{ asset('uploads/almuerzos/' ~ menu.fileName) }}" alt="{{ menu.restaurant }}" loading="lazy">
+                    </a>
+                </td>
+                <td>{{ menu.restaurant }}</td>
+                <td class="text-nowrap">
+                    {# Stored in UTC, shown in the time of Atacames. A daily menu from an earlier day is probably out of date. #}
+                    {% set tz = 'America/Guayaquil' %}
+                    {% if menu.updatedAt|date('Y-m-d', tz) == 'now'|date('Y-m-d', tz) %}
+                        <span class="text-success">{{ 'lunch_menu.editor.today'|trans({'%time%': menu.updatedAt|date('H:i', tz)}) }}</span>
+                    {% else %}
+                        <span class="text-warning" title="{{ 'lunch_menu.editor.outdated'|trans }}">
+                            <i class="bi-exclamation-triangle" aria-hidden="true"></i> {{ menu.updatedAt|date('d/m/Y H:i', tz) }}
+                        </span>
+                    {% endif %}
+                </td>
+                <td>
+                    <form method="post" action="{{ path('app_lunch_menu_toggle', {id: menu.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('toggle-lunch-menu' ~ menu.id) }}">
+                        {% set hint = (menu.published ? 'lunch_menu.editor.hide' : 'lunch_menu.editor.publish')|trans %}
+                        <button class="badge border-0 lunch-toggle {{ menu.published ? 'bg-success' : 'bg-secondary' }}" title="{{ hint }}" aria-label="{{ hint }}">
+                            <i class="{{ menu.published ? 'bi-eye' : 'bi-eye-slash' }}" aria-hidden="true"></i>
+                            {{ (menu.published ? 'lunch_menu.editor.published' : 'lunch_menu.editor.hidden')|trans }}
+                        </button>
+                    </form>
+                </td>
+                <td>
+                    <a href="{{ path('app_lunch_menu_edit', {id: menu.id}) }}">{{ 'lunch_menu.editor.edit'|trans }}</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">{{ 'lunch_menu.empty'|trans }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

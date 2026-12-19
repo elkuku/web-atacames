@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'lunch_menu.title'|trans }} - {{ parent() }}{% endblock %}
+
+{% block body %}
+    {# The page shows only the pictures and the delivery ad. The heading is for screen readers. #}
+    <h1 class="visually-hidden">{{ 'lunch_menu.title'|trans }}</h1>
+
+    <div class="mt-4">
+        {{ include('business/_delivery_ad.html.twig') }}
+    </div>
+
+    {% if menus %}
+        <div class="lunch-gallery my-4">
+            {% for menu in menus %}
+                <a class="lunch-gallery-item" href="{{ asset('uploads/almuerzos/' ~ menu.fileName) }}" target="_blank">
+                    <img src="{{ asset('uploads/almuerzos/' ~ menu.fileName) }}" alt="{{ menu.restaurant }}" {{ loop.index > 2 ? 'loading="lazy"' }}>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="my-5 text-center">{{ 'lunch_menu.empty'|trans }}</p>
+    {% endif %}
+{% endblock %}

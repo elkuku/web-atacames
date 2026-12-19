@@ -3,6 +3,7 @@ nav:
     discover: Discover
     businesses: Businesses
     manage_businesses: Manage businesses
+    manage_lunch_menus: Manage almuerzos
     profile: Profile
     logout: Sign out
     login: Sign in
@@ -13,6 +14,7 @@ home:
     tagline: Beach town on the Pacific coast of Esmeraldas, Ecuador
     welcome: Welcome %name%!
     update_profile: Please <profile_link>update your profile</profile_link>!
+    shortcuts: Shortcuts
 
 webcam:
     title: Live webcam
@@ -50,7 +52,7 @@ delivery:
 business:
     title: Businesses
     intro: Restaurants, hotels, tours, shops and services in Atacames.
-    browse: Show the businesses
+    cta: Hotels, tours and more
     all: All
     filter: Filter by category
     empty: No businesses found.
@@ -124,6 +126,43 @@ business:
             whatsapp: With the country code, for example +593 99 123 4567.
             photos: JPEG, PNG or WebP. Up to 20 at once. Large photos are shrunk to 1600 pixels.
             published: Only published businesses are visible to visitors.
+
+lunch_menu:
+    title: Almuerzos
+    cta: Today's lunch menus
+    empty: No menus yet.
+    editor:
+        index: Manage almuerzos
+        new: New menu
+        edit_title: Edit menu
+        back: Back to the list
+        show: Show the page
+        image: Menu
+        restaurant: Restaurant
+        updated_at: Last updated
+        today: 'Today, %time%'
+        outdated: Not updated today
+        status: Status
+        actions: Actions
+        published: Visible
+        hidden: Hidden
+        hide: Click to hide
+        publish: Click to show
+        edit: Edit
+        save: Save
+        delete: Delete
+        confirm_delete: Do you want to delete this menu?
+        created: The menu has been created.
+        updated: The menu has been saved.
+        deleted: The menu has been deleted.
+    form:
+        restaurant: Restaurant
+        imageFile: Picture of the menu
+        current_image: Current picture
+        published: Visible
+        help:
+            image: JPEG, PNG or WebP. A new picture replaces the current one. Large pictures are shrunk to 1600 pixels.
+            published: Only visible menus are shown on the Almuerzos page.
 
 login:
     title: Sign in

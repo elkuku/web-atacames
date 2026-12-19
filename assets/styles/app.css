@@ -566,7 +566,8 @@ body::after {
 }
 
 /* UX Upload follows the system setting, but the site has its own switch for the dark mode. */
-.business-form .ux-upload {
+.business-form .ux-upload,
+.lunch-form .ux-upload {
     --ux-upload-accent: var(--bs-primary);
     --ux-upload-bg: var(--bs-body-bg);
     --ux-upload-bg-muted: var(--bs-tertiary-bg);
@@ -590,4 +591,176 @@ body::after {
 
 .delivery-ad-text {
     flex: 1 1 14rem;
+}
+
+/* ---------------------------------------------------------------------------
+ * Almuerzos
+ * ------------------------------------------------------------------------ */
+.beach-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .75rem;
+    margin: 1.5rem auto 0;
+    max-width: 34rem;
+}
+
+/* A hand-painted beach sign: chunky border, hard shadow, waves along the bottom. */
+.beach-btn {
+    --beach-color: var(--tr-coral);
+    --beach-ink: #08343b;
+    position: relative;
+    /* Side by side also on small phones. */
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 16rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .15rem;
+    padding: .9rem .75rem 1.6rem;
+    overflow: hidden;
+    border: 3px solid var(--beach-ink);
+    border-radius: 1.25rem 1.25rem 1.5rem 1.5rem;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    background: var(--beach-color);
+    box-shadow: 4px 5px 0 var(--beach-ink);
+    transform: rotate(-1.5deg);
+    transition: transform .15s ease, box-shadow .15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.beach-btn:nth-child(even) {
+    transform: rotate(1.5deg);
+}
+
+/* Two rows of waves, as a background, so they follow the color of the sign. */
+.beach-btn::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1.1rem;
+    background:
+        radial-gradient(circle at 50% 0, transparent .45rem, rgba(255, 255, 255, .9) .5rem) 0 .35rem / 1.25rem 1rem repeat-x,
+        radial-gradient(circle at 50% 0, transparent .45rem, rgba(255, 255, 255, .45) .5rem) .62rem 0 / 1.25rem 1rem repeat-x;
+    pointer-events: none;
+}
+
+.beach-btn:hover,
+.beach-btn:focus-visible {
+    color: #fff;
+    transform: rotate(0) translateY(-2px);
+    box-shadow: 6px 7px 0 var(--beach-ink);
+}
+
+/* Pressed with a finger: the sign sinks into the sand. */
+.beach-btn:active {
+    transform: rotate(0) translate(3px, 4px);
+    box-shadow: 1px 1px 0 var(--beach-ink);
+}
+
+.beach-btn:focus-visible {
+    outline: 3px solid var(--tr-sunset);
+    outline-offset: 3px;
+}
+
+.beach-btn-coral {
+    --beach-color: var(--tr-coral);
+}
+
+.beach-btn-sea {
+    --beach-color: #1aa3ac;
+}
+
+.beach-btn-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: .25rem;
+    border: 3px solid var(--beach-ink);
+    border-radius: 50%;
+    font-size: 1.35rem;
+    color: var(--beach-ink);
+    background: var(--tr-sunset);
+    animation: beach-bob 2.8s ease-in-out infinite;
+}
+
+.beach-btn:nth-child(even) .beach-btn-icon {
+    animation-delay: -1.4s;
+}
+
+.beach-btn-title {
+    font-size: clamp(1rem, 5vw, 1.3rem);
+    font-weight: 800;
+    letter-spacing: .03em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0 var(--beach-ink);
+}
+
+.beach-btn-sub {
+    font-size: clamp(.75rem, 3.6vw, .85rem);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+@keyframes beach-bob {
+    0%, 100% { transform: translateY(0) rotate(-6deg); }
+    50% { transform: translateY(-4px) rotate(6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .beach-btn-icon { animation: none; }
+}
+
+/* Masonry columns: the menus have different heights. */
+.lunch-gallery {
+    columns: 1;
+    column-gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .lunch-gallery { columns: 2; }
+}
+
+@media (min-width: 1200px) {
+    .lunch-gallery { columns: 3; }
+}
+
+.lunch-gallery-item {
+    display: block;
+    margin-bottom: 1rem;
+    break-inside: avoid;
+}
+
+.lunch-gallery-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: .5rem;
+    box-shadow: 0 .25rem 1rem rgba(0, 0, 0, .15);
+}
+
+.lunch-toggle {
+    cursor: pointer;
+}
+
+.lunch-toggle:hover,
+.lunch-toggle:focus-visible {
+    filter: brightness(1.15);
+    box-shadow: 0 0 0 .2rem rgba(var(--bs-primary-rgb), .35);
+}
+
+.lunch-thumb {
+    width: 4rem;
+    height: 4rem;
+    object-fit: cover;
+    border-radius: .25rem;
+}
+
+.lunch-current {
+    max-height: 16rem;
 }

@@ -19,6 +19,11 @@
                 <li class="nav-item">
                     <a class="nav-link" href="{{ path('app_home', {_locale: locale}) }}#discover">{{ 'nav.discover'|trans }}</a>
                 </li>
+                {% if has_lunch_menus() %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_lunch_menu_gallery', {_locale: locale}) }}">{{ 'lunch_menu.title'|trans }}</a>
+                    </li>
+                {% endif %}
                 <li class="nav-item">
                     <a class="nav-link" href="{{ path('app_business_directory', {_locale: locale}) }}">{{ 'nav.businesses'|trans }}</a>
                 </li>
@@ -29,6 +34,7 @@
                         </button>
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="{{ path('app_business_index') }}">{{ 'nav.manage_businesses'|trans }}</a></li>
+                            <li><a class="dropdown-item" href="{{ path('app_lunch_menu_index') }}">{{ 'nav.manage_lunch_menus'|trans }}</a></li>
                             {% if is_granted('ROLE_ADMIN') %}
                             <li><a class="dropdown-item" href="{{ path('app_user_index') }}">Users</a></li>
                             <li><a class="dropdown-item" href="{{ path('kuku_sf_system_about') }}">About</a></li>

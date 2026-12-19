@@ -1,5 +1,8 @@
-{# Ad of the delivery service Cham@ Express (Moto Eylin on WhatsApp). The order message is in Spanish for the driver. #}
-{% set order = 'delivery.order'|trans({'%name%': business.name}, 'messages', 'es') %}
+{# Ad of the delivery service Cham@ Express (Moto Eylin on WhatsApp). The order message is in Spanish for the driver.
+   Without a business (on the Almuerzos page), the message asks for a lunch. #}
+{% set order = business is defined
+    ? 'delivery.order'|trans({'%name%': business.name}, 'messages', 'es')
+    : 'delivery.order_lunch'|trans({}, 'messages', 'es') %}
 <aside class="delivery-ad card card-body" aria-label="Cham@ Express">
     <img class="delivery-ad-logo" src="{{ asset('images/chama-express.jpg') }}" width="72" height="72" alt="Cham@ Express">
     <div class="delivery-ad-text">

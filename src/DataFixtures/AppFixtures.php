@@ -5,14 +5,23 @@ declare(strict_types=1);
 namespace App\DataFixtures;
 
 use App\Entity\Business;
+use App\Entity\LunchMenu;
 use App\Entity\User;
 use App\Enum\BusinessCategory;
 use App\Enum\UserRole;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Filesystem\Filesystem;
 
 class AppFixtures extends Fixture
 {
+    public function __construct(
+        #[Autowire(param: 'app.lunch_menu_dir')]
+        private readonly string $lunchMenuDir,
+    ) {
+    }
+
     #[\Override]
     public function load(ObjectManager $manager): void
     {
@@ -65,6 +74,26 @@ class AppFixtures extends Fixture
         $draft->description = 'Una tienda inventada que no está publicada.';
 
         $manager->persist($draft);
+
+        $menus = [
+            'Restaurante de Ejemplo' => 'almuerzo-ejemplo.jpg',
+            'El Encocado' => 'almuerzo-el-encocado.jpg',
+            'La Marimba' => 'almuerzo-la-marimba.jpg',
+            'Cevichería Súa' => 'almuerzo-cevicheria-sua.jpg',
+            'Donde la Negra' => 'almuerzo-donde-la-negra.jpg',
+            'Restaurante El Malecón' => 'almuerzo-el-malecon.jpg',
+            'Tonsupa Grill' => 'almuerzo-tonsupa-grill.jpg',
+        ];
+        $filesystem = new Filesystem();
+
+        foreach ($menus as $restaurant => $fileName) {
+            $menu = new LunchMenu();
+            $menu->restaurant = $restaurant;
+            $menu->fileName = $fileName;
+            $filesystem->copy(__DIR__.'/files/'.$fileName, $this->lunchMenuDir.'/'.$fileName);
+
+            $manager->persist($menu);
+        }
 
         $manager->flush();
     }

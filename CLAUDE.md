@@ -50,11 +50,13 @@ symfony console user-admin  # Interactive user management CLI
 - **`UserRole`** enum — `ROLE_USER` (default), `ROLE_EDITOR` (maintains the business directory) and `ROLE_ADMIN` (includes `ROLE_EDITOR`, see `role_hierarchy`).
 - **`Business`** — entry of the public directory, with a `BusinessCategory` enum. The slug is set once on creation.
 - **`BusinessPhoto`** — photo of a business, sorted by `position`; the first one is the cover. `BusinessPhotoStorage` stores the files and deletes a file when its entity is removed.
+- **`LunchMenu`** — the picture of the daily menu of one restaurant ("Almuerzos"). The public page `/{_locale}/almuerzos` shows only the pictures. `LunchMenuStorage` replaces and deletes the files.
 
 ### Controllers
 Single-action controller pattern under `src/Controller/`:
 - `User/` — CRUD (Index, Create, Read, Update, Delete), each in its own class
 - `Business/` — CRUD for editors below `/{_locale}/editor/businesses`, plus the public pages `Directory` and `Read`; all translated
+- `LunchMenu/` — CRUD for editors below `/{_locale}/editor/almuerzos`, plus the public page `Gallery`
 - `Security/` — `GoogleIdentityController` (return address of the Google login), `LoginFormController` and `Logout`
 - `System/` — `AboutController`, `LogviewController`
 - `ProfileController`, `DefaultController`

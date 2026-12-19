@@ -1,0 +1,28 @@
+{{ form_start(form, {attr: {class: 'lunch-form', 'data-controller': 'shrink'}}) }}
+    {{ form_errors(form) }}
+
+    <section class="card card-body mb-3">
+        <div class="row g-3">
+            {{ form_row(form.restaurant, {row_attr: {class: 'col-md-8'}}) }}
+            {{ form_row(form.published, {row_attr: {class: 'col-md-4 business-form-switch'}}) }}
+
+            {% if form.vars.data.fileName %}
+                <div class="col-md-4">
+                    <div class="form-label">{{ 'lunch_menu.form.current_image'|trans }}</div>
+                    <a href="{{ asset('uploads/almuerzos/' ~ form.vars.data.fileName) }}" target="_blank">
+                        <img class="lunch-current img-fluid rounded" src="{{ asset('uploads/almuerzos/' ~ form.vars.data.fileName) }}" alt="{{ form.vars.data.restaurant }}">
+                    </a>
+                </div>
+            {% endif %}
+            {{ form_row(form.imageFile, {row_attr: {
+                class: form.vars.data.fileName ? 'col-md-8' : 'col-12',
+                'data-action': 'change->shrink#receive:capture drop->shrink#receive:capture paste->shrink#receive:capture',
+            }}) }}
+        </div>
+    </section>
+
+    <div class="business-form-bar">
+        <button class="btn btn-success" data-shrink-target="submit">{{ 'lunch_menu.editor.save'|trans }}</button>
+        <a class="btn btn-outline-secondary" href="{{ path('app_lunch_menu_index') }}">{{ 'lunch_menu.editor.back'|trans }}</a>
+    </div>
+{{ form_end(form) }}

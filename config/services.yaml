@@ -11,6 +11,7 @@ parameters:
     app.locales: 'en|de|es'
     # Below public/, so the web server delivers the photos.
     app.business_photo_dir: '%kernel.project_dir%/public/uploads/businesses'
+    app.lunch_menu_dir: '%kernel.project_dir%/public/uploads/almuerzos'
     # Shown on the privacy page.
     app.contact_email: 'elkuku.code@gmail.com'
 
@@ -31,3 +32,4 @@ services:
 when@test:
     parameters:
         app.business_photo_dir: '%kernel.project_dir%/var/test-uploads/businesses'
+        app.lunch_menu_dir: '%kernel.project_dir%/var/test-uploads/almuerzos'

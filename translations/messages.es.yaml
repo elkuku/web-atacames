@@ -3,6 +3,7 @@ nav:
     discover: Descubre
     businesses: Negocios
     manage_businesses: Administrar negocios
+    manage_lunch_menus: Administrar almuerzos
     profile: Perfil
     logout: Cerrar sesión
     login: Iniciar sesión
@@ -13,6 +14,7 @@ home:
     tagline: Balneario en la costa del Pacífico de Esmeraldas, Ecuador
     welcome: ¡Bienvenido/a %name%!
     update_profile: ¡Por favor <profile_link>completa tu perfil</profile_link>!
+    shortcuts: Accesos directos
 
 webcam:
     title: Cámara web en vivo
@@ -47,11 +49,12 @@ delivery:
     text: Entregas en moto en Atacames, Tonsupa, Súa, Same y Tonchigüe.
     order_button: Pedir por WhatsApp
     order: 'Hola, quiero hacer un pedido de %name%.'
+    order_lunch: 'Hola, quiero pedir un almuerzo.'
 
 business:
     title: Negocios
     intro: Restaurantes, hoteles, tours, tiendas y servicios en Atacames.
-    browse: Ver los negocios
+    cta: Hoteles, tours y más
     all: Todos
     filter: Filtrar por categoría
     empty: No se encontraron negocios.
@@ -125,6 +128,43 @@ business:
             whatsapp: Con el código del país, por ejemplo +593 99 123 4567.
             photos: JPEG, PNG o WebP. Hasta 20 a la vez. Las fotos grandes se reducen a 1600 píxeles.
             published: Los visitantes solo ven los negocios publicados.
+
+lunch_menu:
+    title: Almuerzos
+    cta: Los menús del día
+    empty: Todavía no hay menús.
+    editor:
+        index: Administrar almuerzos
+        new: Nuevo menú
+        edit_title: Editar menú
+        back: Volver a la lista
+        show: Ver la página
+        image: Menú
+        restaurant: Restaurante
+        updated_at: Última actualización
+        today: 'Hoy, %time%'
+        outdated: No actualizado hoy
+        status: Estado
+        actions: Acciones
+        published: Visible
+        hidden: Oculto
+        hide: Clic para ocultar
+        publish: Clic para mostrar
+        edit: Editar
+        save: Guardar
+        delete: Eliminar
+        confirm_delete: ¿Quieres eliminar este menú?
+        created: El menú ha sido creado.
+        updated: El menú ha sido guardado.
+        deleted: El menú ha sido eliminado.
+    form:
+        restaurant: Restaurante
+        imageFile: Foto del menú
+        current_image: Foto actual
+        published: Visible
+        help:
+            image: JPEG, PNG o WebP. Una foto nueva reemplaza la actual. Las fotos grandes se reducen a 1600 píxeles.
+            published: Solo los menús visibles aparecen en la página Almuerzos.
 
 login:
     title: Iniciar sesión
