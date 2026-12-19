@@ -12,6 +12,7 @@ nav:
 home:
     title: Atacames, Ecuador
     tagline: Balneario en la costa del Pacífico de Esmeraldas, Ecuador
+    description: "Atacames, balneario en la costa de Esmeraldas, Ecuador: cámara web en vivo, los almuerzos del día y negocios locales."
     welcome: ¡Bienvenido/a %name%!
     update_profile: ¡Por favor <profile_link>completa tu perfil</profile_link>!
     shortcuts: Accesos directos
@@ -132,6 +133,7 @@ business:
 lunch_menu:
     title: Almuerzos
     cta: Los menús del día
+    description: "Los almuerzos del día de los restaurantes de Atacames."
     empty: Todavía no hay menús.
     editor:
         index: Administrar almuerzos

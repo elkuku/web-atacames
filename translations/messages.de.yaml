@@ -12,6 +12,7 @@ nav:
 home:
     title: Atacames, Ecuador
     tagline: Badeort an der Pazifikküste von Esmeraldas, Ecuador
+    description: "Atacames, der Badeort an der Küste von Esmeraldas, Ecuador: Live-Webcam, die Mittagsmenüs von heute und lokale Betriebe."
     welcome: Willkommen %name%!
     update_profile: Bitte <profile_link>vervollständige dein Profil</profile_link>!
     shortcuts: Schnellzugriff
@@ -130,6 +131,7 @@ business:
 lunch_menu:
     title: Almuerzos
     cta: Die Mittagsmenüs von heute
+    description: "Die Mittagsmenüs der Restaurants in Atacames von heute."
     empty: Noch keine Menüs.
     editor:
         index: Almuerzos verwalten

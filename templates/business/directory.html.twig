@@ -1,6 +1,7 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}{{ 'business.title'|trans }} - {{ parent() }}{% endblock %}
+{% block description %}{{ 'business.intro'|trans }}{% endblock %}
 
 {% block body %}
     {% set locale = app.request.locale %}

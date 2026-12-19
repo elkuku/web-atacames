@@ -1,6 +1,14 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}{{ business.name }} - {{ parent() }}{% endblock %}
+{% block description %}{{ business.description|length > 160 ? business.description|slice(0, 159) ~ '…' : business.description }}{% endblock %}
+{% block og_image %}
+    {% if business.cover %}
+        <meta property="og:image" content="{{ absolute_url(asset('uploads/businesses/' ~ business.cover.fileName)) }}">
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
 
 {% block body %}
     {% set locale = app.request.locale %}

@@ -6,6 +6,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>{% block title %}Atacames{% endblock %}</title>
+    {# Link previews in WhatsApp, Telegram and other apps. The blocks are already escaped when they are rendered. #}
+    {% set description %}{% if block('description') is defined %}{{ block('description')|trim|raw }}{% else %}{{ 'home.description'|trans }}{% endif %}{% endset %}
+    <meta name="description" content="{{ description }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Atacames">
+    <meta property="og:title" content="{{ block('title')|trim|raw }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:url" content="{{ app.request.schemeAndHttpHost ~ app.request.pathInfo }}">
+    <meta property="og:locale" content="{{ {en: 'en_US', de: 'de_DE'}[app.request.locale] ?? 'es_EC' }}">
+    {% block og_image %}
+        <meta property="og:image" content="{{ absolute_url(asset('images/og-atacames.jpg')) }}">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+    {% endblock %}
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">

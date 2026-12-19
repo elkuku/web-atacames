@@ -12,6 +12,7 @@ nav:
 home:
     title: Atacames, Ecuador
     tagline: Beach town on the Pacific coast of Esmeraldas, Ecuador
+    description: "Atacames, the beach town on the coast of Esmeraldas, Ecuador: live webcam, today's lunch menus and local businesses."
     welcome: Welcome %name%!
     update_profile: Please <profile_link>update your profile</profile_link>!
     shortcuts: Shortcuts
@@ -130,6 +131,7 @@ business:
 lunch_menu:
     title: Almuerzos
     cta: Today's lunch menus
+    description: "Today's lunch menus of the restaurants in Atacames."
     empty: No menus yet.
     editor:
         index: Manage almuerzos
