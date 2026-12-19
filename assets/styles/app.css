@@ -744,21 +744,34 @@ body::after {
     box-shadow: 0 .25rem 1rem rgba(0, 0, 0, .15);
 }
 
-.lunch-toggle {
-    cursor: pointer;
+/* Editor list: the labels of the buttons appear from 576 pixels on. */
+.lunch-label {
+    display: none;
+    margin-left: .35rem;
 }
 
-.lunch-toggle:hover,
-.lunch-toggle:focus-visible {
-    filter: brightness(1.15);
-    box-shadow: 0 0 0 .2rem rgba(var(--bs-primary-rgb), .35);
+@media (min-width: 576px) {
+    .lunch-label { display: inline; }
+}
+
+.lunch-table td {
+    padding-left: .35rem;
+    padding-right: .35rem;
+}
+
+.lunch-thumb-cell {
+    width: 1%;
 }
 
 .lunch-thumb {
-    width: 4rem;
-    height: 4rem;
+    width: 3rem;
+    height: 3rem;
     object-fit: cover;
     border-radius: .25rem;
+}
+
+@media (min-width: 576px) {
+    .lunch-thumb { width: 4rem; height: 4rem; }
 }
 
 .lunch-current {
