@@ -44,7 +44,7 @@ class LunchMenuControllerTest extends WebTestCase
         /** @var EntityManagerInterface $entityManager */
         $entityManager = self::getContainer()->get(EntityManagerInterface::class);
         $entityManager->createQuery("DELETE FROM App\Entity\LunchMenu m WHERE m.restaurant LIKE 'Test%'")->execute();
-        $entityManager->createQuery('UPDATE App\Entity\LunchMenu m SET m.published = true')->execute();
+        $entityManager->createQuery('UPDATE '.LunchMenu::class.' m SET m.published = true')->execute();
 
         parent::tearDown();
     }
@@ -83,7 +83,7 @@ class LunchMenuControllerTest extends WebTestCase
     {
         /** @var EntityManagerInterface $entityManager */
         $entityManager = self::getContainer()->get(EntityManagerInterface::class);
-        $entityManager->createQuery('UPDATE App\Entity\LunchMenu m SET m.published = false')->execute();
+        $entityManager->createQuery('UPDATE '.LunchMenu::class.' m SET m.published = false')->execute();
 
         $this->client->request('GET', '/es');
 
