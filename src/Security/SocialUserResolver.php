@@ -25,7 +25,13 @@ class SocialUserResolver
 
     public function fromGoogle(GoogleUser $googleUser): User
     {
-        $googleId = (string) $googleUser->getId();
+        $googleId = $googleUser->getId();
+
+        if (!\is_scalar($googleId)) {
+            throw new CustomUserMessageAuthenticationException('Google did not return a user ID.');
+        }
+
+        $googleId = (string) $googleId;
 
         $user = $this->userRepository->findOneBy(['googleId' => $googleId]);
 

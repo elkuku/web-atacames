@@ -42,8 +42,8 @@ final class Create extends BaseController
 
         if ($form->isSubmitted() && $form->isValid()) {
             // A name without letters or digits gives an empty slug.
-            $slug = $slugger->slug($business->name)->lower()->toString() ?: 'business';
-            $business->slug = $businessRepository->getAvailableSlug($slug);
+            $slug = $slugger->slug($business->name)->lower()->toString();
+            $business->slug = $businessRepository->getAvailableSlug('' === $slug ? 'business' : $slug);
 
             /** @var UploadedFile[] $files */
             $files = $form->get('photoFiles')->getData();

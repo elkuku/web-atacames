@@ -118,7 +118,9 @@ class Business
      */
     public function getCover(): ?BusinessPhoto
     {
-        return $this->photos->first() ?: null;
+        $cover = $this->photos->first();
+
+        return false === $cover ? null : $cover;
     }
 
     /**

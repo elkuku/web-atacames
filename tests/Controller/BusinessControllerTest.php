@@ -170,6 +170,7 @@ class BusinessControllerTest extends WebTestCase
         $crawler = $this->client->getCrawler();
         $form = $crawler->selectButton('Save')->form(['business[name]' => 'Test']);
         $values = $form->getPhpValues();
+        self::assertIsArray($values['business']);
         // JavaScript enables this field and submits it instead of the files.
         $values['business']['photoFiles'] = $crawler->filter('#business_photoFiles_token')->attr('value');
         $this->client->request('POST', $form->getUri(), $values);
@@ -198,11 +199,13 @@ class BusinessControllerTest extends WebTestCase
         $this->createBusiness();
         $photo = $this->reload('test')->getCover();
         self::assertNotNull($photo);
+        self::assertNotNull($photo->id);
 
         $crawler = $this->client->request('GET', \sprintf('/en/editor/businesses/%d/edit', $this->reload('test-2')->id));
         $form = $crawler->selectButton('Save')->form();
         $values = $form->getPhpValues();
-        $values['business']['photos'][$photo->id] = ['position' => '0', 'remove' => '1'];
+        self::assertIsArray($values['business']);
+        $values['business']['photos'] = [$photo->id => ['position' => '0', 'remove' => '1']];
         $this->client->request('POST', $form->getUri(), $values);
 
         self::assertResponseStatusCodeSame(422);
@@ -403,12 +406,14 @@ class BusinessControllerTest extends WebTestCase
     private function save(string $uri, array $values, int $photos = 0): void
     {
         $form = $this->client->request('GET', $uri)->selectButton('Save')->form($values);
-        $files = $form->getPhpFiles();
+        $uploads = [];
 
         // The crawler fills only one file into a field for several files.
         for ($i = 0; $i < $photos; ++$i) {
-            $files['business']['photoFiles'][$i] = $this->createPhoto();
+            $uploads[] = $this->createPhoto();
         }
+
+        $files = \array_replace_recursive($form->getPhpFiles(), ['business' => ['photoFiles' => $uploads]]);
 
         $this->client->request('POST', $form->getUri(), $form->getPhpValues(), $files);
     }
@@ -426,8 +431,9 @@ class BusinessControllerTest extends WebTestCase
      */
     private function assertStoredFiles(array $expected): void
     {
-        $files = \array_map(\basename(...), \glob($this->photoDir.'/*') ?: []);
-        self::assertEqualsCanonicalizing($expected, $files);
+        $files = \glob($this->photoDir.'/*');
+        self::assertIsArray($files);
+        self::assertEqualsCanonicalizing($expected, \array_map(\basename(...), $files));
     }
 
     private function createPhoto(): UploadedFile

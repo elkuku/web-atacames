@@ -322,7 +322,7 @@ class LunchMenuControllerTest extends WebTestCase
 
         $files = $form->getPhpFiles();
         if ($withImage) {
-            $files['lunch_menu']['imageFile'] = $this->createImage();
+            $files = \array_replace_recursive($files, ['lunch_menu' => ['imageFile' => $this->createImage()]]);
         }
 
         $this->client->request('POST', $form->getUri(), $form->getPhpValues(), $files);
